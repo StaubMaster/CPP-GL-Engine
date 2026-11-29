@@ -1,7 +1,7 @@
 #ifndef  BYTE_STREAM_SETTER_HPP
 # define BYTE_STREAM_SETTER_HPP
 
-# include "FileParsing/ByteStreamBase.hpp"
+# include "FileParsing/Binary/ByteStreamBase.hpp"
 
 struct ByteStreamSetter : public ByteStreamBase
 {

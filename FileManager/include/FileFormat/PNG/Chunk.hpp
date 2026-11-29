@@ -2,9 +2,9 @@
 # define PNG_CHUNKS_HPP
 
 # include "uint.hpp"
-# include "FileParsing/ByteBlock.hpp"
-# include "FileParsing/ByteStreamGetter.hpp"
-# include "FileParsing/BitStreamGetter.hpp"
+# include "FileParsing/Binary/ByteBlock.hpp"
+# include "FileParsing/Binary/ByteStreamGetter.hpp"
+# include "FileParsing/Binary/BitStreamGetter.hpp"
 
 # include "FileFormat/PNG/IHDR.hpp"
 

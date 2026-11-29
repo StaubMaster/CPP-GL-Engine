@@ -1,4 +1,4 @@
-#include "FileParsing/ByteStreamBase.hpp"
+#include "FileParsing/Binary/ByteStreamBase.hpp"
 
 
 

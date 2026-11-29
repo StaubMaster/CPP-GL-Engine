@@ -66,7 +66,7 @@ void	PNG::Filter::filter_Paeth(Image & img, VectorU2 pxl, uint8 col, uint8 byte)
 	else										{ img.Pixel(pxl.X, pxl.Y, col) = byte + c; }
 }
 
-#include "FileParsing/ByteStreamGetter.hpp"
+#include "FileParsing/Binary/ByteStreamGetter.hpp"
 #include <iostream>
 Image	PNG::Filter::filter(IHDR head, ByteBlock data)
 {

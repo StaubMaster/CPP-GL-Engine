@@ -1,8 +1,8 @@
 #ifndef  BITMAP_BITMAPINFOHEADER_HPP
 # define BITMAP_BITMAPINFOHEADER_HPP
 
-# include "FileParsing/ByteStreamGetter.hpp"
-# include "FileParsing/ByteStreamSetter.hpp"
+# include "FileParsing/Binary/ByteStreamGetter.hpp"
+# include "FileParsing/Binary/ByteStreamSetter.hpp"
 # include "uint.hpp"
 # include "Image.hpp"
 

@@ -8,10 +8,10 @@
 
 #include "FileParsing/DebugManager.hpp"
 
-#include "FileParsing/ByteBlock.hpp"
-#include "FileParsing/ByteStreamGetter.hpp"
-#include "FileParsing/ByteStreamSetter.hpp"
-#include "FileParsing/ByteStreamQueue.hpp"
+#include "FileParsing/Binary/ByteBlock.hpp"
+#include "FileParsing/Binary/ByteStreamGetter.hpp"
+#include "FileParsing/Binary/ByteStreamSetter.hpp"
+#include "FileParsing/Binary/ByteStreamQueue.hpp"
 
 #include <iostream>
 #include <fstream>

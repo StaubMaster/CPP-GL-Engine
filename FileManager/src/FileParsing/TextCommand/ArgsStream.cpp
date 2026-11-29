@@ -1,43 +1,47 @@
 #include "FileParsing/TextCommand/ArgsStream.hpp"
+
 #include "FileParsing/StringHelp/.hpp"
 #include "FileParsing/StringHelp/CharPallet.hpp"
-#include <string>
-
-
-
-TextCommand::ArgsStream::ArgsStream(const std::string & text)
-	: _Stream(text)
-{ }
 
 
 
 //#include <iostream>
+
+unsigned int TextCommand::ArgsStream::LineIndex() const { return LineIndex_; }
+
+void TextCommand::ArgsStream::Change(const std::string & text)
+{
+	Lines = CharPallet("\n").EraseSplit(text, true);
+	LineIndex_ = 0;
+
+	Segments.Clear();
+	SegmentIndex = 0;
+}
+
 bool TextCommand::ArgsStream::Continue(Args & cmd_args)
 {
-	if (!(Index < Segments.Length()))
+	while (!(SegmentIndex < Segments.Length()))
 	{
-		std::string line;
-		if (_Stream.Continue(line))
-		{
-			//std::cout << "line: " <<'"'<< line <<'"'<< '\n';
-			line = StringHelp::CutAllPairsInEx(line, CharPallet("#"), CharPallet("\n"));
-			Segments = CharPallet(";").EraseSplit(line);
-			Index = 0;
-		}
-		else
+		if (!(LineIndex_ < Lines.Length()))
 		{
 			return false;
 		}
+		//std::cout << '\n';
+
+		std::string line = Lines[LineIndex_];
+		LineIndex_++;
+
+		line = CharPallet("\n\r").Erase(line); // maybe replace with ' ' ?
+		line = StringHelp::CutAllPairsInEx(line, CharPallet("#"), CharPallet("\n")); // \n gets removed before this. just search for "\0" or maybe ""
+		//std::cout << "line: " << '"' << line << '"' << '\n';
+
+		Segments = CharPallet(";").EraseSplit(line, false);
+		SegmentIndex = 0;
 	}
 
-	if (Index < Segments.Length())
-	{
-		//std::cout << "seg:  " <<'"'<< Segments[Index] <<'"'<< '\n';
-		cmd_args.Split(Segments[Index]);
-		Index++;
-		return true;
-	}
-
-	cmd_args = Args();
+	std::string & seg = Segments[SegmentIndex];
+	SegmentIndex++;
+	//std::cout << "seg:  " << '"' << seg << '"' << '\n';
+	cmd_args.Split(seg);
 	return true;
 }

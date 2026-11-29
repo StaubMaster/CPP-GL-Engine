@@ -1,7 +1,7 @@
 #ifndef  PNG_IHDR_HPP
 # define PNG_IHDR_HPP
 
-# include "FileParsing/ByteStreamGetter.hpp"
+# include "FileParsing/Binary/ByteStreamGetter.hpp"
 # include "uint.hpp"
 
 struct VectorU2;

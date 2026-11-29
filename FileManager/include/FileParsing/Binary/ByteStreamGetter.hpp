@@ -1,8 +1,8 @@
 #ifndef  BYTE_STREAM_GETTER_HPP
 # define BYTE_STREAM_GETTER_HPP
 
-# include "FileParsing/ByteStreamBase.hpp"
-# include "FileParsing/ByteBlock.hpp"
+# include "FileParsing/Binary/ByteStreamBase.hpp"
+# include "FileParsing/Binary/ByteBlock.hpp"
 
 struct ByteStreamGetter : public ByteStreamBase
 {

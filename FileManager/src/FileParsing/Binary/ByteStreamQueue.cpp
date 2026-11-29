@@ -1,4 +1,4 @@
-#include "FileParsing/ByteStreamQueue.hpp"
+#include "FileParsing/Binary/ByteStreamQueue.hpp"
 
 
 

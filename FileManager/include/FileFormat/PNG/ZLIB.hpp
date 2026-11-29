@@ -2,8 +2,8 @@
 # define ZLIB_HPP
 
 # include "uint.hpp"
-# include "FileParsing/ByteStreamGetter.hpp"
-# include "FileParsing/ByteStreamQueue.hpp"
+# include "FileParsing/Binary/ByteStreamGetter.hpp"
+# include "FileParsing/Binary/ByteStreamQueue.hpp"
 
 class ZLIB
 {

@@ -27,19 +27,6 @@ FILES := \
 	FileParsing/StringHelp/StringRange.cpp \
 	FileParsing/StringHelp/.cpp \
 \
-	FileParsing/ByteBlock.cpp \
-\
-	FileParsing/ByteStreamBase.cpp \
-	FileParsing/ByteStreamGetter.cpp \
-	FileParsing/ByteStreamSetter.cpp \
-	FileParsing/ByteStreamQueue.cpp \
-\
-	FileParsing/BitStreamBase.cpp \
-	FileParsing/BitStreamGetter.cpp \
-\
-	FileParsing/DebugManager.cpp \
-\
-	FileParsing/TextCommand/LineStream.cpp \
 	FileParsing/TextCommand/Exceptions.cpp \
 	FileParsing/TextCommand/Args.cpp \
 	FileParsing/TextCommand/ArgsStream.cpp \
@@ -51,6 +38,16 @@ FILES := \
 	FileParsing/Variables/Memory.cpp \
 	FileParsing/Variables/Exception.cpp \
 	FileParsing/Variables/Float.cpp \
+\
+	FileParsing/Binary/ByteBlock.cpp \
+	FileParsing/Binary/ByteStreamBase.cpp \
+	FileParsing/Binary/ByteStreamGetter.cpp \
+	FileParsing/Binary/ByteStreamSetter.cpp \
+	FileParsing/Binary/ByteStreamQueue.cpp \
+	FileParsing/Binary/BitStreamBase.cpp \
+	FileParsing/Binary/BitStreamGetter.cpp \
+\
+	FileParsing/DebugManager.cpp \
 \
 	FileFormat/PNG/ErrorDetection.cpp \
 	FileFormat/PNG/Chunk.cpp \

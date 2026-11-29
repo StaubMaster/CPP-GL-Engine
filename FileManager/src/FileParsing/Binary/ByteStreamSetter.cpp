@@ -1,4 +1,4 @@
-#include "FileParsing/ByteStreamSetter.hpp"
+#include "FileParsing/Binary/ByteStreamSetter.hpp"
 
 
 

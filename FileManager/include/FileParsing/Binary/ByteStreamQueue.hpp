@@ -1,7 +1,7 @@
 #ifndef  BYTE_STREAM_QUEUE_HPP
 # define BYTE_STREAM_QUEUE_HPP
 
-# include "FileParsing/ByteStreamBase.hpp"
+# include "FileParsing/Binary/ByteStreamBase.hpp"
 
 struct ByteStreamQueue : public ByteStreamBase
 {

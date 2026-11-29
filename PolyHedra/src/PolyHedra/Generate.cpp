@@ -24,177 +24,176 @@
 PolyHedra * PolyHedraGenerate::RegularTetraHedron(float scale)
 {
 	PolyHedra * polyhedra = new PolyHedra();
-	//polyhedra -> Name = "TetraHedron";
-	//polyhedra -> File = "::TetraHedron::"; // put () with parameters ?
-
-	polyhedra -> Flesh.Insert_Corn(-scale, -scale, -scale);
-	polyhedra -> Flesh.Insert_Corn(+scale, +scale, -scale);
-	polyhedra -> Flesh.Insert_Corn(+scale, -scale, +scale);
-	polyhedra -> Flesh.Insert_Corn(-scale, +scale, +scale);
-
-	polyhedra -> Flesh.Insert_Face3(0b00, 0b01, 0b10);
-	polyhedra -> Flesh.Insert_Face3(0b00, 0b10, 0b11);
-	polyhedra -> Flesh.Insert_Face3(0b00, 0b11, 0b01);
-	polyhedra -> Flesh.Insert_Face3(0b11, 0b10, 0b01);
+	PolyHedraFlesh & flesh = (polyhedra -> Flesh);
+	PolyHedraSkin & skin = (polyhedra -> Skin);
 
 
 
-	PolyHedraSkin * skin = &(polyhedra -> Skin); //::Skin * skin = new ::Skin();
-	skin -> Size = VectorU2(8, 4);
-	skin -> Images.Insert(Texture::Generate::Orientation3D());
+	flesh.Insert_Corn(-scale, -scale, -scale);
+	flesh.Insert_Corn(+scale, +scale, -scale);
+	flesh.Insert_Corn(+scale, -scale, +scale);
+	flesh.Insert_Corn(-scale, +scale, +scale);
+
+	flesh.Insert_Face3(0b00, 0b01, 0b10);
+	flesh.Insert_Face3(0b00, 0b10, 0b11);
+	flesh.Insert_Face3(0b00, 0b11, 0b01);
+	flesh.Insert_Face3(0b11, 0b10, 0b01);
+
+
+
+	skin.Size = VectorU2(8, 4);
+	skin.Images.Insert(Texture::Generate::Orientation3D());
 
 	unsigned int idx;
 
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
-	skin -> Insert_Face3(idx + 0, idx + 1, idx + 2);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
+	skin.Insert_Face3(idx + 0, idx + 1, idx + 2);
 
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
-	skin -> Insert_Face3(idx + 0, idx + 1, idx + 2);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
+	skin.Insert_Face3(idx + 0, idx + 1, idx + 2);
 
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.00f, 0));
-	skin -> Insert_Face3(idx + 0, idx + 1, idx + 2);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.00f, 0));
+	skin.Insert_Face3(idx + 0, idx + 1, idx + 2);
 
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(1.00f, 0.00f, 0));
-	skin -> Insert_Face3(idx + 0, idx + 1, idx + 2);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(1.00f, 0.00f, 0));
+	skin.Insert_Face3(idx + 0, idx + 1, idx + 2);
 
-	//skin -> Insert_Face3(PolyHedraSkin::Corner(0.00f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(0.25f, 0.00f, 0));
-	//skin -> Insert_Face3(PolyHedraSkin::Corner(0.25f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(0.50f, 0.00f, 0));
-	//skin -> Insert_Face3(PolyHedraSkin::Corner(0.50f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(0.75f, 0.00f, 0));
-	//skin -> Insert_Face3(PolyHedraSkin::Corner(0.75f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(1.00f, 0.00f, 0));
-
-	skin -> TrimData();
+	//skin.Insert_Face3(PolyHedraSkin::Corner(0.00f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(0.25f, 0.00f, 0));
+	//skin.Insert_Face3(PolyHedraSkin::Corner(0.25f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(0.50f, 0.00f, 0));
+	//skin.Insert_Face3(PolyHedraSkin::Corner(0.50f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(0.75f, 0.00f, 0));
+	//skin.Insert_Face3(PolyHedraSkin::Corner(0.75f, 0.00f, 0), PolyHedraSkin::Corner(0.00f, 0.50f, 0), PolyHedraSkin::Corner(1.00f, 0.00f, 0));
 
 
-	//polyhedra -> Skin = skin;
-	polyhedra -> Flesh.TrimData();
+
+	skin.TrimData();
+	flesh.TrimData();
 	return polyhedra;
 }
 
 PolyHedra * PolyHedraGenerate::RegularHexaHedron(float scale)
 {
 	PolyHedra * polyhedra = new PolyHedra();
-	//polyhedra -> Name = "HexaHedron";
-	//polyhedra -> File = "::HexaHedron::"; // put () with parameters ?
-
-	polyhedra -> Flesh.Insert_Corn(-scale, -scale, -scale);
-	polyhedra -> Flesh.Insert_Corn(+scale, -scale, -scale);
-	polyhedra -> Flesh.Insert_Corn(-scale, +scale, -scale);
-	polyhedra -> Flesh.Insert_Corn(+scale, +scale, -scale);
-	polyhedra -> Flesh.Insert_Corn(-scale, -scale, +scale);
-	polyhedra -> Flesh.Insert_Corn(+scale, -scale, +scale);
-	polyhedra -> Flesh.Insert_Corn(-scale, +scale, +scale);
-	polyhedra -> Flesh.Insert_Corn(+scale, +scale, +scale);
-
-	polyhedra -> Flesh.Insert_Face4(0b000, 0b010, 0b001, 0b011);
-	polyhedra -> Flesh.Insert_Face4(0b000, 0b100, 0b010, 0b110);
-	polyhedra -> Flesh.Insert_Face4(0b000, 0b001, 0b100, 0b101);
-
-	polyhedra -> Flesh.Insert_Face4(0b111, 0b110, 0b101, 0b100);
-	polyhedra -> Flesh.Insert_Face4(0b111, 0b101, 0b011, 0b001);
-	polyhedra -> Flesh.Insert_Face4(0b111, 0b011, 0b110, 0b010);
+	PolyHedraFlesh & flesh = (polyhedra -> Flesh);
+	PolyHedraSkin & skin = (polyhedra -> Skin);
 
 
 
+	flesh.Insert_Corn(-scale, -scale, -scale);
+	flesh.Insert_Corn(+scale, -scale, -scale);
+	flesh.Insert_Corn(-scale, +scale, -scale);
+	flesh.Insert_Corn(+scale, +scale, -scale);
+	flesh.Insert_Corn(-scale, -scale, +scale);
+	flesh.Insert_Corn(+scale, -scale, +scale);
+	flesh.Insert_Corn(-scale, +scale, +scale);
+	flesh.Insert_Corn(+scale, +scale, +scale);
 
-	PolyHedraSkin * skin = &(polyhedra -> Skin); //::Skin * skin = new ::Skin();
-	skin -> Size = VectorU2(8, 4);
-	skin -> Images.Insert(Texture::Generate::Orientation3D());
+	flesh.Insert_Face4(0b000, 0b010, 0b001, 0b011);
+	flesh.Insert_Face4(0b000, 0b100, 0b010, 0b110);
+	flesh.Insert_Face4(0b000, 0b001, 0b100, 0b101);
+
+	flesh.Insert_Face4(0b111, 0b110, 0b101, 0b100);
+	flesh.Insert_Face4(0b111, 0b101, 0b011, 0b001);
+	flesh.Insert_Face4(0b111, 0b011, 0b110, 0b010);
+
+
+
+	skin.Size = VectorU2(8, 4);
+	skin.Images.Insert(Texture::Generate::Orientation3D());
 
 	unsigned int idx;
 
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
-	skin -> Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
-	skin -> Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.50f, 0));
-	skin -> Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
+	skin.Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
+	skin.Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.50f, 0));
+	skin.Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
 
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 1.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 1.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
-	skin -> Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 1.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 1.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
-	skin -> Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
-	idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.75f, 1.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 1.00f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.50f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
-	skin -> Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 1.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 1.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.00f, 0.50f, 0));
+	skin.Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 1.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 1.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.25f, 0.50f, 0));
+	skin.Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
+	idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.75f, 1.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 1.00f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.75f, 0.50f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.50f, 0.50f, 0));
+	skin.Insert_Face4(idx + 0, idx + 1, idx + 2, idx + 3);
 
-	/*skin -> Insert_Face4(
+	/*skin.Insert_Face4(
 		PolyHedraSkin::Corner(0.00f, 0.00f, 0),
 		PolyHedraSkin::Corner(0.00f, 0.50f, 0),
 		PolyHedraSkin::Corner(0.25f, 0.00f, 0),
 		PolyHedraSkin::Corner(0.25f, 0.50f, 0)
 	);
-	skin -> Insert_Face4(
+	skin.Insert_Face4(
 		PolyHedraSkin::Corner(0.25f, 0.00f, 0),
 		PolyHedraSkin::Corner(0.25f, 0.50f, 0),
 		PolyHedraSkin::Corner(0.50f, 0.00f, 0),
 		PolyHedraSkin::Corner(0.50f, 0.50f, 0)
 	);
-	skin -> Insert_Face4(
+	skin.Insert_Face4(
 		PolyHedraSkin::Corner(0.50f, 0.00f, 0),
 		PolyHedraSkin::Corner(0.50f, 0.50f, 0),
 		PolyHedraSkin::Corner(0.75f, 0.00f, 0),
 		PolyHedraSkin::Corner(0.75f, 0.50f, 0)
 	);*/
 
-	/*skin -> Insert_Face4(
+	/*skin.Insert_Face4(
 		PolyHedraSkin::Corner(0.25f, 1.00f, 0),
 		PolyHedraSkin::Corner(0.00f, 1.00f, 0),
 		PolyHedraSkin::Corner(0.25f, 0.50f, 0),
 		PolyHedraSkin::Corner(0.00f, 0.50f, 0)
 	);
-	skin -> Insert_Face4(
+	skin.Insert_Face4(
 		PolyHedraSkin::Corner(0.50f, 1.00f, 0),
 		PolyHedraSkin::Corner(0.25f, 1.00f, 0),
 		PolyHedraSkin::Corner(0.50f, 0.50f, 0),
 		PolyHedraSkin::Corner(0.25f, 0.50f, 0)
 	);
-	skin -> Insert_Face4(
+	skin.Insert_Face4(
 		PolyHedraSkin::Corner(0.75f, 1.00f, 0),
 		PolyHedraSkin::Corner(0.50f, 1.00f, 0),
 		PolyHedraSkin::Corner(0.75f, 0.50f, 0),
 		PolyHedraSkin::Corner(0.50f, 0.50f, 0)
 	);*/
 
-	skin -> TrimData();
 
-	//polyhedra -> Skin = skin;
-	polyhedra -> Flesh.TrimData();
 
+	skin.TrimData();
+	flesh.TrimData();
 	return polyhedra;
 }
 
@@ -203,24 +202,25 @@ PolyHedra * PolyHedraGenerate::RegularHexaHedron(float scale)
 PolyHedra * PolyHedraGenerate::ConeZ(int segments, float height, float radius)
 {
 	PolyHedra * polyhedra = new PolyHedra();
-	//polyhedra -> Name = "ConeZ";
-	//polyhedra -> File = "::ConeZ::"; // put () with parameters ?
+	PolyHedraFlesh & flesh = (polyhedra -> Flesh);
+	PolyHedraSkin & skin = (polyhedra -> Skin);
 
-	PolyHedraSkin * skin = &(polyhedra -> Skin); //::Skin * skin = new ::Skin();
-	skin -> Size = VectorU2(8, 4);
-	skin -> Images.Insert(Texture::Generate::Orientation3D());
+
+
+	skin.Size = VectorU2(8, 4);
+	skin.Images.Insert(Texture::Generate::Orientation3D());
 
 	EulerAngle3D angle;
 
-	int idx_frst = polyhedra -> Flesh.Corners.Count();
-	polyhedra -> Flesh.Insert_Corn(0, 0, +height);
+	int idx_frst = flesh.Corners.Count();
+	flesh.Insert_Corn(0, 0, +height);
 	for (int i = 0; i < segments; i++)
 	{
 		angle.Z0 = Angle::Section(segments) * i;
-		polyhedra -> Flesh.Insert_Corn(angle.reverse(VectorF3(0, +radius, -height)));
+		flesh.Insert_Corn(angle.reverse(VectorF3(0, +radius, -height)));
 	}
-	int idx_last = polyhedra -> Flesh.Corners.Count();
-	polyhedra -> Flesh.Insert_Corn(0, 0, -height);
+	int idx_last = flesh.Corners.Count();
+	flesh.Insert_Corn(0, 0, -height);
 
 	for (int i = 0; i < segments; i++)
 	{
@@ -231,19 +231,19 @@ PolyHedra * PolyHedraGenerate::ConeZ(int segments, float height, float radius)
 		int idx_curr = ((i + 0) % segments) + 1;
 		int idx_next = ((i + 1) % segments) + 1;
 
-		polyhedra -> Flesh.Insert_Face4(
+		flesh.Insert_Face4(
 			idx_frst,
 			idx_next,
 			idx_curr,
 			idx_last
 		);
 
-		unsigned int idx = skin -> Corners.Count();
-		skin -> Corners.Insert(PolyHedraSkin::Corner(texM, 0.0f, 0));
-		skin -> Corners.Insert(PolyHedraSkin::Corner(tex1, 1.0f, 0));
-		skin -> Corners.Insert(PolyHedraSkin::Corner(tex0, 1.0f, 0));
-		skin -> Corners.Insert(PolyHedraSkin::Corner(texM, 0.0f, 0));
-		skin -> Insert_Face4(
+		unsigned int idx = skin.Corners.Count();
+		skin.Corners.Insert(PolyHedraSkin::Corner(texM, 0.0f, 0));
+		skin.Corners.Insert(PolyHedraSkin::Corner(tex1, 1.0f, 0));
+		skin.Corners.Insert(PolyHedraSkin::Corner(tex0, 1.0f, 0));
+		skin.Corners.Insert(PolyHedraSkin::Corner(texM, 0.0f, 0));
+		skin.Insert_Face4(
 			idx + 0,
 			idx + 1,
 			idx + 2,
@@ -251,17 +251,19 @@ PolyHedra * PolyHedraGenerate::ConeZ(int segments, float height, float radius)
 		);
 	}
 
-	skin -> TrimData();
-	//polyhedra -> Skin = skin;
-	polyhedra -> Flesh.TrimData();
+
+
+	skin.TrimData();
+	flesh.TrimData();
 	return polyhedra;
 }
 
 PolyHedra * PolyHedraGenerate::SphereY(unsigned int ring, unsigned int seg, float radius)
 {
 	PolyHedra * polyhedra = new PolyHedra();
-	//polyhedra -> Name = "SpherePolarY";
-	//polyhedra -> File = "::SpherePolarY::";
+	PolyHedraFlesh & flesh = (polyhedra -> Flesh);
+
+
 
 	unsigned int pole_idx;
 	unsigned int ring_0_idx;
@@ -270,11 +272,11 @@ PolyHedra * PolyHedraGenerate::SphereY(unsigned int ring, unsigned int seg, floa
 	unsigned int face_count = 0;
 
 	pole_idx = 0;
-	polyhedra -> Flesh.Insert_Corn(0, -radius, 0);
+	flesh.Insert_Corn(0, -radius, 0);
 	ring_0_idx = 1;
 	for (unsigned int s = 0; s < seg; s++)
 	{
-		polyhedra -> Flesh.Insert_Face3(pole_idx
+		flesh.Insert_Face3(pole_idx
 			, ((s + 1) % seg) + ring_0_idx
 			, ((s + 0) % seg) + ring_0_idx
 		);
@@ -298,42 +300,45 @@ PolyHedra * PolyHedraGenerate::SphereY(unsigned int ring, unsigned int seg, floa
 			hori = ((1.0 * s) + (0.5f * r)) / seg;
 			angle.Y2 = Angle::Radians(hori * Angle::Full);
 
-			polyhedra -> Flesh.Insert_Corn(angle.forward(VectorF3(0, 0, radius)));
+			flesh.Insert_Corn(angle.forward(VectorF3(0, 0, radius)));
 
 			if (r != 0)
 			{
 				unsigned int s0 = (s + 0) % seg;
 				unsigned int s1 = (s + 1) % seg;
 
-				polyhedra -> Flesh.Insert_Face3(ring_0_idx + s0, ring_0_idx + s1, ring_1_idx + s0);
+				flesh.Insert_Face3(ring_0_idx + s0, ring_0_idx + s1, ring_1_idx + s0);
 				face_count++;
 
-				polyhedra -> Flesh.Insert_Face3(ring_0_idx + s1, ring_1_idx + s1, ring_1_idx + s0);
+				flesh.Insert_Face3(ring_0_idx + s1, ring_1_idx + s1, ring_1_idx + s0);
 				face_count++;
 			}
 		}
 	}
 
 	ring_1_idx = 1 + (ring * seg);
-	polyhedra -> Flesh.Insert_Corn(0, +radius, 0);
+	flesh.Insert_Corn(0, +radius, 0);
 	pole_idx = ring_1_idx - seg;
 	for (unsigned int s = 0; s < seg; s++)
 	{
-		polyhedra -> Flesh.Insert_Face3(ring_1_idx
+		flesh.Insert_Face3(ring_1_idx
 			, ((s + 0) % seg) + pole_idx
 			, ((s + 1) % seg) + pole_idx
 		);
 	}
 
-	polyhedra -> Flesh.TrimData();
+
+
+	flesh.TrimData();
 	return polyhedra;
 }
 
 PolyHedra * PolyHedraGenerate::TorusY(unsigned int seg0, float radius0, unsigned int seg1, float radius1)
 {
 	PolyHedra * polyhedra = new PolyHedra();
-	//polyhedra -> Name = "TorusY";
-	//polyhedra -> File = "::TorusY::";
+	PolyHedraFlesh & flesh = (polyhedra -> Flesh);
+
+
 
 	EulerAngle3D angle0;
 	EulerAngle3D angle1;
@@ -349,14 +354,14 @@ PolyHedra * PolyHedraGenerate::TorusY(unsigned int seg0, float radius0, unsigned
 			pos = angle0.forward(VectorF3(radius0, 0, 0));
 			pos = angle1.forward(VectorF3(radius1, 0, 0) + pos);
 
-			polyhedra -> Flesh.Insert_Corn(pos);
+			flesh.Insert_Corn(pos);
 
 			unsigned int s00 = ((s0 + 0) % seg0) * seg1;
 			unsigned int s01 = ((s0 + 1) % seg0) * seg1;
 			unsigned int s10 = ((s1 + 0) % seg1);
 			unsigned int s11 = ((s1 + 1) % seg1);
 
-			polyhedra -> Flesh.Insert_Face4(
+			flesh.Insert_Face4(
 				s00 + s10,
 				s00 + s11,
 				s01 + s10,
@@ -365,7 +370,9 @@ PolyHedra * PolyHedraGenerate::TorusY(unsigned int seg0, float radius0, unsigned
 		}
 	}
 
-	polyhedra -> Flesh.TrimData();
+
+
+	flesh.TrimData();
 	return polyhedra;
 }
 
@@ -374,38 +381,39 @@ PolyHedra * PolyHedraGenerate::TorusY(unsigned int seg0, float radius0, unsigned
 PolyHedra * PolyHedraGenerate::ImageQuad(Image img, float scale)
 {
 	PolyHedra * polyhedra = new PolyHedra();
-	//polyhedra -> Name = "DuoHedra";
-	//polyhedra -> File = "::DuoHedra::"; // put () with parameters ?
-
-	polyhedra -> Flesh.Insert_Corn(-scale, -scale, 0);
-	polyhedra -> Flesh.Insert_Corn(-scale, +scale, 0);
-	polyhedra -> Flesh.Insert_Corn(+scale, -scale, 0);
-	polyhedra -> Flesh.Insert_Corn(+scale, +scale, 0);
-
-	polyhedra -> Flesh.Insert_Face4(0, 1, 2, 3);
+	PolyHedraFlesh & flesh = (polyhedra -> Flesh);
+	PolyHedraSkin & skin = (polyhedra -> Skin);
 
 
 
-	PolyHedraSkin * skin = &(polyhedra -> Skin); //::Skin * skin = new ::Skin();
-	skin -> Size = img.Size();
-	skin -> Images.Insert(img);
+	flesh.Insert_Corn(-scale, -scale, 0);
+	flesh.Insert_Corn(-scale, +scale, 0);
+	flesh.Insert_Corn(+scale, -scale, 0);
+	flesh.Insert_Corn(+scale, +scale, 0);
 
-	unsigned int idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.0f, 1.0f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(0.0f, 0.0f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(1.0f, 1.0f, 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(1.0f, 0.0f, 0));
-	skin -> Insert_Face4(
+	flesh.Insert_Face4(0, 1, 2, 3);
+
+
+
+	skin.Size = img.Size();
+	skin.Images.Insert(img);
+
+	unsigned int idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.0f, 1.0f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(0.0f, 0.0f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(1.0f, 1.0f, 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(1.0f, 0.0f, 0));
+	skin.Insert_Face4(
 		idx + 0,
 		idx + 1,
 		idx + 2,
 		idx + 3
 	);
 
-	skin -> TrimData();
 
-	//polyhedra -> Skin = skin;
-	polyhedra -> Flesh.TrimData();
+
+	skin.TrimData();
+	flesh.TrimData();
 	return polyhedra;
 }
 
@@ -414,16 +422,17 @@ PolyHedra * PolyHedraGenerate::ImageFramed(Image img, float img_scale)
 	Debug::Log << "Polyhedra: Generate: FramedImage: (" << img.W() << "x" << img.H() << ") ..." << Debug::Done;
 
 	PolyHedra * polyhedra = new PolyHedra();
-	//polyhedra -> Name = "FramedImage";
-	//polyhedra -> File = "::FramedImage::"; // put () with parameters ?
+	PolyHedraFlesh & flesh = (polyhedra -> Flesh);
+	PolyHedraSkin & skin = (polyhedra -> Skin);
 
-	PolyHedraSkin * skin = &(polyhedra -> Skin); //::Skin * skin = new ::Skin();
-	skin -> Size = img.Size();
-	skin -> Images.Insert(img);
-	skin -> Images.Insert(Texture::Generate::Wood16x16());
+
+
+	skin.Size = img.Size();
+	skin.Images.Insert(img);
+	skin.Images.Insert(Texture::Generate::Wood16x16());
 	/*{
 		FileInfo file(R"(F:\Code\GitRepositorys\C++\CPP-GL-Examples\other\Engine\media\Images\Test.png)");
-		skin -> Images.Insert(file.LoadImage());
+		skin.Images.Insert(file.LoadImage());
 	}*/
 
 	VectorF3 FrameSizeInn(0, 0, 0.05f);
@@ -437,19 +446,19 @@ PolyHedra * PolyHedraGenerate::ImageFramed(Image img, float img_scale)
 
 	VectorF2 scale(img.W() * img_scale * 0.01f * 0.5f, img.H() * img_scale * 0.01f * 0.5f);
 
-	polyhedra -> Flesh.Insert_Corn(-scale.X, -scale.Y, -FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, -scale.Y, -FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, +scale.Y, -FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X, +scale.Y, -FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Face4(0, 3, 1, 2);
+	flesh.Insert_Corn(-scale.X, -scale.Y, -FrameSizeInn.Z);
+	flesh.Insert_Corn(+scale.X, -scale.Y, -FrameSizeInn.Z);
+	flesh.Insert_Corn(+scale.X, +scale.Y, -FrameSizeInn.Z);
+	flesh.Insert_Corn(-scale.X, +scale.Y, -FrameSizeInn.Z);
+	flesh.Insert_Face4(0, 3, 1, 2);
 
-	unsigned int idx = skin -> Corners.Count();
-	skin -> Corners.Insert(PolyHedraSkin::Corner(tex01[0], 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(tex01[1], 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(tex01[2], 0));
-	skin -> Corners.Insert(PolyHedraSkin::Corner(tex01[3], 0));
+	unsigned int idx = skin.Corners.Count();
+	skin.Corners.Insert(PolyHedraSkin::Corner(tex01[0], 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(tex01[1], 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(tex01[2], 0));
+	skin.Corners.Insert(PolyHedraSkin::Corner(tex01[3], 0));
 
-	skin -> Insert_Face4(
+	skin.Insert_Face4(
 		idx + 0,
 		idx + 1,
 		idx + 2,
@@ -497,28 +506,28 @@ PolyHedra * PolyHedraGenerate::ImageFramed(Image img, float img_scale)
 	texCornerMaxX_vec[3] = PolyHedraSkin::Corner((tex01[3] * texScaleCornerMaxX) - VectorF2(Frame_Mid_X, 0.0f), 1);
 
 	unsigned int texMiddleInnX[4];
-	texMiddleInnX[0] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnX_vec[0]);
-	texMiddleInnX[1] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnX_vec[1]);
-	texMiddleInnX[2] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnX_vec[2]);
-	texMiddleInnX[3] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnX_vec[3]);
+	texMiddleInnX[0] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnX_vec[0]);
+	texMiddleInnX[1] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnX_vec[1]);
+	texMiddleInnX[2] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnX_vec[2]);
+	texMiddleInnX[3] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnX_vec[3]);
 
 	unsigned int texMiddleOutX[4];
-	texMiddleOutX[0] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutX_vec[0]);
-	texMiddleOutX[1] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutX_vec[1]);
-	texMiddleOutX[2] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutX_vec[2]);
-	texMiddleOutX[3] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutX_vec[3]);
+	texMiddleOutX[0] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutX_vec[0]);
+	texMiddleOutX[1] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutX_vec[1]);
+	texMiddleOutX[2] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutX_vec[2]);
+	texMiddleOutX[3] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutX_vec[3]);
 
 	unsigned int texCornerMinX[4];
-	texCornerMinX[0] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinX_vec[0]);
-	texCornerMinX[1] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinX_vec[1]);
-	texCornerMinX[2] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinX_vec[2]);
-	texCornerMinX[3] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinX_vec[3]);
+	texCornerMinX[0] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinX_vec[0]);
+	texCornerMinX[1] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinX_vec[1]);
+	texCornerMinX[2] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinX_vec[2]);
+	texCornerMinX[3] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinX_vec[3]);
 
 	unsigned int texCornerMaxX[4];
-	texCornerMaxX[0] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxX_vec[0]);
-	texCornerMaxX[1] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxX_vec[1]);
-	texCornerMaxX[2] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxX_vec[2]);
-	texCornerMaxX[3] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxX_vec[3]);
+	texCornerMaxX[0] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxX_vec[0]);
+	texCornerMaxX[1] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxX_vec[1]);
+	texCornerMaxX[2] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxX_vec[2]);
+	texCornerMaxX[3] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxX_vec[3]);
 
 
 
@@ -553,171 +562,170 @@ PolyHedra * PolyHedraGenerate::ImageFramed(Image img, float img_scale)
 	texCornerMaxY_vec[3] = PolyHedraSkin::Corner((tex01[3] * texScaleCornerMaxY) - VectorF2(Frame_Mid_Y, 0.0f), 1);
 
 	unsigned int texMiddleInnY[4];
-	texMiddleInnY[0] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnY_vec[0]);
-	texMiddleInnY[1] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnY_vec[1]);
-	texMiddleInnY[2] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnY_vec[2]);
-	texMiddleInnY[3] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleInnY_vec[3]);
+	texMiddleInnY[0] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnY_vec[0]);
+	texMiddleInnY[1] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnY_vec[1]);
+	texMiddleInnY[2] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnY_vec[2]);
+	texMiddleInnY[3] = skin.Corners.Count(); skin.Corners.Insert(texMiddleInnY_vec[3]);
 
 	unsigned int texMiddleOutY[4];
-	texMiddleOutY[0] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutY_vec[0]);
-	texMiddleOutY[1] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutY_vec[1]);
-	texMiddleOutY[2] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutY_vec[2]);
-	texMiddleOutY[3] = skin -> Corners.Count(); skin -> Corners.Insert(texMiddleOutY_vec[3]);
+	texMiddleOutY[0] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutY_vec[0]);
+	texMiddleOutY[1] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutY_vec[1]);
+	texMiddleOutY[2] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutY_vec[2]);
+	texMiddleOutY[3] = skin.Corners.Count(); skin.Corners.Insert(texMiddleOutY_vec[3]);
 
 	unsigned int texCornerMinY[4];
-	texCornerMinY[0] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinY_vec[0]);
-	texCornerMinY[1] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinY_vec[1]);
-	texCornerMinY[2] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinY_vec[2]);
-	texCornerMinY[3] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMinY_vec[3]);
+	texCornerMinY[0] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinY_vec[0]);
+	texCornerMinY[1] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinY_vec[1]);
+	texCornerMinY[2] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinY_vec[2]);
+	texCornerMinY[3] = skin.Corners.Count(); skin.Corners.Insert(texCornerMinY_vec[3]);
 
 	unsigned int texCornerMaxY[4];
-	texCornerMaxY[0] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxY_vec[0]);
-	texCornerMaxY[1] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxY_vec[1]);
-	texCornerMaxY[2] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxY_vec[2]);
-	texCornerMaxY[3] = skin -> Corners.Count(); skin -> Corners.Insert(texCornerMaxY_vec[3]);
+	texCornerMaxY[0] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxY_vec[0]);
+	texCornerMaxY[1] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxY_vec[1]);
+	texCornerMaxY[2] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxY_vec[2]);
+	texCornerMaxY[3] = skin.Corners.Count(); skin.Corners.Insert(texCornerMaxY_vec[3]);
 
 	off0 += 0;
 	off1 += 4;
-	polyhedra -> Flesh.Insert_Corn(-scale.X, -scale.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, -scale.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, +scale.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X, +scale.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0, off0 + 1, off1 + 0, off1 + 1);
-	polyhedra -> Flesh.Insert_Face4(off0 + 1, off0 + 2, off1 + 1, off1 + 2);
-	polyhedra -> Flesh.Insert_Face4(off0 + 2, off0 + 3, off1 + 2, off1 + 3);
-	polyhedra -> Flesh.Insert_Face4(off0 + 3, off0 + 0, off1 + 3, off1 + 0);
-	skin -> Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
-	skin -> Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
-	skin -> Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
-	skin -> Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
+	flesh.Insert_Corn(-scale.X, -scale.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X, -scale.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X, +scale.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X, +scale.Y, -FrameSizeOut.Z);
+	flesh.Insert_Face4(off0 + 0, off0 + 1, off1 + 0, off1 + 1);
+	flesh.Insert_Face4(off0 + 1, off0 + 2, off1 + 1, off1 + 2);
+	flesh.Insert_Face4(off0 + 2, off0 + 3, off1 + 2, off1 + 3);
+	flesh.Insert_Face4(off0 + 3, off0 + 0, off1 + 3, off1 + 0);
+	skin.Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
+	skin.Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
+	skin.Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
+	skin.Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
 
 	off0 += 4;
 	off1 += 4;
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X,                  -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X,                  -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y,                  -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y,                  -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X,                  +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X,                  +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y,                  -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y,                  -FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Face3(off0 +  0, off1 +  1, off1 +  0);
-	polyhedra -> Flesh.Insert_Face4(off0 +  0, off0 +  1, off1 +  1, off1 + 2);
-	polyhedra -> Flesh.Insert_Face3(off1 +  2, off0 +  1, off1 +  3);
-	polyhedra -> Flesh.Insert_Face3(off0 +  1, off1 +  4, off1 +  3);
-	polyhedra -> Flesh.Insert_Face4(off0 +  1, off0 +  2, off1 +  4, off1 + 5);
-	polyhedra -> Flesh.Insert_Face3(off1 +  5, off0 +  2, off1 +  6);
-	polyhedra -> Flesh.Insert_Face3(off0 +  2, off1 +  7, off1 +  6);
-	polyhedra -> Flesh.Insert_Face4(off0 +  2, off0 +  3, off1 +  7, off1 + 8);
-	polyhedra -> Flesh.Insert_Face3(off1 +  8, off0 +  3, off1 +  9);
-	polyhedra -> Flesh.Insert_Face3(off0 +  3, off1 + 10, off1 +  9);
-	polyhedra -> Flesh.Insert_Face4(off0 +  3, off0 +  0, off1 + 10, off1 + 11);
-	polyhedra -> Flesh.Insert_Face3(off1 + 11, off0 +  0, off1 + 00);
-	skin -> Insert_Face3(texCornerMinX[1], texCornerMinX[3], texCornerMinX[2]);
-	skin -> Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
-	skin -> Insert_Face3(texCornerMaxX[2], texCornerMaxX[0], texCornerMaxX[3]);
-	skin -> Insert_Face3(texCornerMinY[1], texCornerMinY[3], texCornerMinY[2]);
-	skin -> Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
-	skin -> Insert_Face3(texCornerMaxY[2], texCornerMaxY[0], texCornerMaxY[3]);
-	skin -> Insert_Face3(texCornerMinX[1], texCornerMinX[3], texCornerMinX[2]);
-	skin -> Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
-	skin -> Insert_Face3(texCornerMaxX[2], texCornerMaxX[0], texCornerMaxX[3]);
-	skin -> Insert_Face3(texCornerMinY[1], texCornerMinY[3], texCornerMinY[2]);
-	skin -> Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
-	skin -> Insert_Face3(texCornerMaxY[2], texCornerMaxY[0], texCornerMaxY[3]);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X,                  -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X,                  -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y,                  -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y,                  -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X,                  +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X,                  +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, -FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y,                  -FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y,                  -FrameSizeOut.Z);
+	flesh.Insert_Face3(off0 +  0, off1 +  1, off1 +  0);
+	flesh.Insert_Face4(off0 +  0, off0 +  1, off1 +  1, off1 + 2);
+	flesh.Insert_Face3(off1 +  2, off0 +  1, off1 +  3);
+	flesh.Insert_Face3(off0 +  1, off1 +  4, off1 +  3);
+	flesh.Insert_Face4(off0 +  1, off0 +  2, off1 +  4, off1 + 5);
+	flesh.Insert_Face3(off1 +  5, off0 +  2, off1 +  6);
+	flesh.Insert_Face3(off0 +  2, off1 +  7, off1 +  6);
+	flesh.Insert_Face4(off0 +  2, off0 +  3, off1 +  7, off1 + 8);
+	flesh.Insert_Face3(off1 +  8, off0 +  3, off1 +  9);
+	flesh.Insert_Face3(off0 +  3, off1 + 10, off1 +  9);
+	flesh.Insert_Face4(off0 +  3, off0 +  0, off1 + 10, off1 + 11);
+	flesh.Insert_Face3(off1 + 11, off0 +  0, off1 + 00);
+	skin.Insert_Face3(texCornerMinX[1], texCornerMinX[3], texCornerMinX[2]);
+	skin.Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
+	skin.Insert_Face3(texCornerMaxX[2], texCornerMaxX[0], texCornerMaxX[3]);
+	skin.Insert_Face3(texCornerMinY[1], texCornerMinY[3], texCornerMinY[2]);
+	skin.Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
+	skin.Insert_Face3(texCornerMaxY[2], texCornerMaxY[0], texCornerMaxY[3]);
+	skin.Insert_Face3(texCornerMinX[1], texCornerMinX[3], texCornerMinX[2]);
+	skin.Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
+	skin.Insert_Face3(texCornerMaxX[2], texCornerMaxX[0], texCornerMaxX[3]);
+	skin.Insert_Face3(texCornerMinY[1], texCornerMinY[3], texCornerMinY[2]);
+	skin.Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
+	skin.Insert_Face3(texCornerMaxY[2], texCornerMaxY[0], texCornerMaxY[3]);
 
 	off0 += 4;
 	off1 += 12;
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X,                  -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X,                  -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y,                  +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y,                  +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X,                  +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X,                  +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y,                  +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y,                  +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x0, off0 + 0x1, off1 + 0x0, off1 + 0x1);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x1, off0 + 0x2, off1 + 0x1, off1 + 0x2);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x2, off0 + 0x3, off1 + 0x2, off1 + 0x3);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x3, off0 + 0x4, off1 + 0x3, off1 + 0x4);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x4, off0 + 0x5, off1 + 0x4, off1 + 0x5);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x5, off0 + 0x6, off1 + 0x5, off1 + 0x6);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x6, off0 + 0x7, off1 + 0x6, off1 + 0x7);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x7, off0 + 0x8, off1 + 0x7, off1 + 0x8);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x8, off0 + 0x9, off1 + 0x8, off1 + 0x9);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0x9, off0 + 0xA, off1 + 0x9, off1 + 0xA);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0xA, off0 + 0xB, off1 + 0xA, off1 + 0xB);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0xB, off0 + 0x0, off1 + 0xB, off1 + 0x0);
-	skin -> Insert_Face4(texCornerMinX[0], texCornerMinX[1], texCornerMinX[2], texCornerMinX[3]);
-	skin -> Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
-	skin -> Insert_Face4(texCornerMaxX[0], texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[3]);
-	skin -> Insert_Face4(texCornerMinY[0], texCornerMinY[1], texCornerMinY[2], texCornerMinY[3]);
-	skin -> Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
-	skin -> Insert_Face4(texCornerMaxY[0], texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[3]);
-	skin -> Insert_Face4(texCornerMinX[0], texCornerMinX[1], texCornerMinX[2], texCornerMinX[3]);
-	skin -> Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
-	skin -> Insert_Face4(texCornerMaxX[0], texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[3]);
-	skin -> Insert_Face4(texCornerMinY[0], texCornerMinY[1], texCornerMinY[2], texCornerMinY[3]);
-	skin -> Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
-	skin -> Insert_Face4(texCornerMaxY[0], texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[3]);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X,                  -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X,                  -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y - FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, -scale.Y,                  +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y,                  +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X + FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X,                  +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X,                  +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y + FrameSizeOut.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, +scale.Y,                  +FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X - FrameSizeOut.X, -scale.Y,                  +FrameSizeOut.Z);
+	flesh.Insert_Face4(off0 + 0x0, off0 + 0x1, off1 + 0x0, off1 + 0x1);
+	flesh.Insert_Face4(off0 + 0x1, off0 + 0x2, off1 + 0x1, off1 + 0x2);
+	flesh.Insert_Face4(off0 + 0x2, off0 + 0x3, off1 + 0x2, off1 + 0x3);
+	flesh.Insert_Face4(off0 + 0x3, off0 + 0x4, off1 + 0x3, off1 + 0x4);
+	flesh.Insert_Face4(off0 + 0x4, off0 + 0x5, off1 + 0x4, off1 + 0x5);
+	flesh.Insert_Face4(off0 + 0x5, off0 + 0x6, off1 + 0x5, off1 + 0x6);
+	flesh.Insert_Face4(off0 + 0x6, off0 + 0x7, off1 + 0x6, off1 + 0x7);
+	flesh.Insert_Face4(off0 + 0x7, off0 + 0x8, off1 + 0x7, off1 + 0x8);
+	flesh.Insert_Face4(off0 + 0x8, off0 + 0x9, off1 + 0x8, off1 + 0x9);
+	flesh.Insert_Face4(off0 + 0x9, off0 + 0xA, off1 + 0x9, off1 + 0xA);
+	flesh.Insert_Face4(off0 + 0xA, off0 + 0xB, off1 + 0xA, off1 + 0xB);
+	flesh.Insert_Face4(off0 + 0xB, off0 + 0x0, off1 + 0xB, off1 + 0x0);
+	skin.Insert_Face4(texCornerMinX[0], texCornerMinX[1], texCornerMinX[2], texCornerMinX[3]);
+	skin.Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
+	skin.Insert_Face4(texCornerMaxX[0], texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[3]);
+	skin.Insert_Face4(texCornerMinY[0], texCornerMinY[1], texCornerMinY[2], texCornerMinY[3]);
+	skin.Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
+	skin.Insert_Face4(texCornerMaxY[0], texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[3]);
+	skin.Insert_Face4(texCornerMinX[0], texCornerMinX[1], texCornerMinX[2], texCornerMinX[3]);
+	skin.Insert_Face4(texMiddleOutX[0], texMiddleOutX[1], texMiddleOutX[2], texMiddleOutX[3]);
+	skin.Insert_Face4(texCornerMaxX[0], texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[3]);
+	skin.Insert_Face4(texCornerMinY[0], texCornerMinY[1], texCornerMinY[2], texCornerMinY[3]);
+	skin.Insert_Face4(texMiddleOutY[0], texMiddleOutY[1], texMiddleOutY[2], texMiddleOutY[3]);
+	skin.Insert_Face4(texCornerMaxY[0], texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[3]);
 
 	off0 += 12;
 	off1 += 12;
-	polyhedra -> Flesh.Insert_Corn(-scale.X, -scale.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, -scale.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, +scale.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X, +scale.Y, +FrameSizeOut.Z);
-	polyhedra -> Flesh.Insert_Face3(off1 + 0, off0 + 0, off0 + 1);
-	polyhedra -> Flesh.Insert_Face4(off1 + 1, off1 + 0, off0 + 2, off0 + 1);
-	polyhedra -> Flesh.Insert_Face3(off0 + 3, off1 + 1, off0 + 2);
-	polyhedra -> Flesh.Insert_Face3(off1 + 1, off0 + 3, off0 + 4);
-	polyhedra -> Flesh.Insert_Face4(off1 + 2, off1 + 1, off0 + 5, off0 + 4);
-	polyhedra -> Flesh.Insert_Face3(off0 + 6, off1 + 2, off0 + 5);
-	polyhedra -> Flesh.Insert_Face3(off1 + 2, off0 + 6, off0 + 7);
-	polyhedra -> Flesh.Insert_Face4(off1 + 3, off1 + 2, off0 + 8, off0 + 7);
-	polyhedra -> Flesh.Insert_Face3(off0 + 9, off1 + 3, off0 + 8);
-	polyhedra -> Flesh.Insert_Face3(off1 + 3, off0 + 9, off0 + 10);
-	polyhedra -> Flesh.Insert_Face4(off1 + 0, off1 + 3, off0 + 11, off0 + 10);
-	polyhedra -> Flesh.Insert_Face3(off0 + 0, off1 + 0, off0 + 11);
-	skin -> Insert_Face3(texCornerMinX[3], texCornerMinX[0], texCornerMinX[1]);
-	skin -> Insert_Face4(texMiddleOutX[3], texMiddleOutX[2], texMiddleOutX[1], texMiddleOutX[0]);
-	skin -> Insert_Face3(texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[0]);
-	skin -> Insert_Face3(texCornerMinY[3], texCornerMinY[0], texCornerMinY[1]);
-	skin -> Insert_Face4(texMiddleOutY[3], texMiddleOutY[2], texMiddleOutY[1], texMiddleOutY[0]);
-	skin -> Insert_Face3(texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[0]);
-	skin -> Insert_Face3(texCornerMinX[3], texCornerMinX[0], texCornerMinX[1]);
-	skin -> Insert_Face4(texMiddleOutX[3], texMiddleOutX[2], texMiddleOutX[1], texMiddleOutX[0]);
-	skin -> Insert_Face3(texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[0]);
-	skin -> Insert_Face3(texCornerMinY[3], texCornerMinY[0], texCornerMinY[1]);
-	skin -> Insert_Face4(texMiddleOutY[3], texMiddleOutY[2], texMiddleOutY[1], texMiddleOutY[0]);
-	skin -> Insert_Face3(texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[0]);
+	flesh.Insert_Corn(-scale.X, -scale.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X, -scale.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(+scale.X, +scale.Y, +FrameSizeOut.Z);
+	flesh.Insert_Corn(-scale.X, +scale.Y, +FrameSizeOut.Z);
+	flesh.Insert_Face3(off1 + 0, off0 + 0, off0 + 1);
+	flesh.Insert_Face4(off1 + 1, off1 + 0, off0 + 2, off0 + 1);
+	flesh.Insert_Face3(off0 + 3, off1 + 1, off0 + 2);
+	flesh.Insert_Face3(off1 + 1, off0 + 3, off0 + 4);
+	flesh.Insert_Face4(off1 + 2, off1 + 1, off0 + 5, off0 + 4);
+	flesh.Insert_Face3(off0 + 6, off1 + 2, off0 + 5);
+	flesh.Insert_Face3(off1 + 2, off0 + 6, off0 + 7);
+	flesh.Insert_Face4(off1 + 3, off1 + 2, off0 + 8, off0 + 7);
+	flesh.Insert_Face3(off0 + 9, off1 + 3, off0 + 8);
+	flesh.Insert_Face3(off1 + 3, off0 + 9, off0 + 10);
+	flesh.Insert_Face4(off1 + 0, off1 + 3, off0 + 11, off0 + 10);
+	flesh.Insert_Face3(off0 + 0, off1 + 0, off0 + 11);
+	skin.Insert_Face3(texCornerMinX[3], texCornerMinX[0], texCornerMinX[1]);
+	skin.Insert_Face4(texMiddleOutX[3], texMiddleOutX[2], texMiddleOutX[1], texMiddleOutX[0]);
+	skin.Insert_Face3(texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[0]);
+	skin.Insert_Face3(texCornerMinY[3], texCornerMinY[0], texCornerMinY[1]);
+	skin.Insert_Face4(texMiddleOutY[3], texMiddleOutY[2], texMiddleOutY[1], texMiddleOutY[0]);
+	skin.Insert_Face3(texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[0]);
+	skin.Insert_Face3(texCornerMinX[3], texCornerMinX[0], texCornerMinX[1]);
+	skin.Insert_Face4(texMiddleOutX[3], texMiddleOutX[2], texMiddleOutX[1], texMiddleOutX[0]);
+	skin.Insert_Face3(texCornerMaxX[1], texCornerMaxX[2], texCornerMaxX[0]);
+	skin.Insert_Face3(texCornerMinY[3], texCornerMinY[0], texCornerMinY[1]);
+	skin.Insert_Face4(texMiddleOutY[3], texMiddleOutY[2], texMiddleOutY[1], texMiddleOutY[0]);
+	skin.Insert_Face3(texCornerMaxY[1], texCornerMaxY[2], texCornerMaxY[0]);
 
 	off0 += 12;
 	off1 += 4;
-	polyhedra -> Flesh.Insert_Corn(-scale.X, -scale.Y, +FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, -scale.Y, +FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Corn(+scale.X, +scale.Y, +FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Corn(-scale.X, +scale.Y, +FrameSizeInn.Z);
-	polyhedra -> Flesh.Insert_Face4(off0 + 0, off0 + 1, off1 + 0, off1 + 1);
-	polyhedra -> Flesh.Insert_Face4(off0 + 1, off0 + 2, off1 + 1, off1 + 2);
-	polyhedra -> Flesh.Insert_Face4(off0 + 2, off0 + 3, off1 + 2, off1 + 3);
-	polyhedra -> Flesh.Insert_Face4(off0 + 3, off0 + 0, off1 + 3, off1 + 0);
-	skin -> Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
-	skin -> Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
-	skin -> Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
-	skin -> Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
+	flesh.Insert_Corn(-scale.X, -scale.Y, +FrameSizeInn.Z);
+	flesh.Insert_Corn(+scale.X, -scale.Y, +FrameSizeInn.Z);
+	flesh.Insert_Corn(+scale.X, +scale.Y, +FrameSizeInn.Z);
+	flesh.Insert_Corn(-scale.X, +scale.Y, +FrameSizeInn.Z);
+	flesh.Insert_Face4(off0 + 0, off0 + 1, off1 + 0, off1 + 1);
+	flesh.Insert_Face4(off0 + 1, off0 + 2, off1 + 1, off1 + 2);
+	flesh.Insert_Face4(off0 + 2, off0 + 3, off1 + 2, off1 + 3);
+	flesh.Insert_Face4(off0 + 3, off0 + 0, off1 + 3, off1 + 0);
+	skin.Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
+	skin.Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
+	skin.Insert_Face4(texMiddleInnX[0], texMiddleInnX[1], texMiddleInnX[2], texMiddleInnX[3]);
+	skin.Insert_Face4(texMiddleInnY[0], texMiddleInnY[1], texMiddleInnY[2], texMiddleInnY[3]);
 
-	skin -> TrimData();
-	//polyhedra -> Skin = skin;
 	Debug::Log << "Polyhedra: Generate: FramedImage: (" << img.W() << "x" << img.H() << ") done" << Debug::Done;
-	polyhedra -> Flesh.TrimData();
+	skin.TrimData();
+	flesh.TrimData();
 	return polyhedra;
 }

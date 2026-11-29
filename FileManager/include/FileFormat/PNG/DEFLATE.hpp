@@ -3,8 +3,8 @@
 # define DEFLATE_HPP
 
 # include "uint.hpp"
-# include "FileParsing/ByteStreamQueue.hpp"
-# include "FileParsing/BitStreamGetter.hpp"
+# include "FileParsing/Binary/ByteStreamQueue.hpp"
+# include "FileParsing/Binary/BitStreamGetter.hpp"
 
 # include <exception>
 

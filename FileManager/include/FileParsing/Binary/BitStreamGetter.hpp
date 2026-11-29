@@ -1,7 +1,7 @@
 #ifndef  BIT_STREAM_GETTER_HPP
 # define BIT_STREAM_GETTER_HPP
 
-# include "FileParsing/BitStreamBase.hpp"
+# include "FileParsing/Binary/BitStreamBase.hpp"
 
 class BitStreamGetter : public BitStreamBase
 {

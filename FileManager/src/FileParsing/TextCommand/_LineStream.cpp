@@ -7,8 +7,8 @@
 
 
 
-LineStream::LineStream(const std::string & text) :
-	_Stream(text)
+LineStream::LineStream(const std::string & text)
+	: _Stream(text)
 { }
 
 
@@ -18,7 +18,9 @@ bool LineStream::Continue(std::string & line)
 	if (_Stream.good())
 	{
 		std::getline(_Stream, line, '\n');
+		_LineCount++;
 		line = CharPallet("\n\r").Erase(line); // maybe replace with ' ' ?
+		std::cout << _LineCount << ':' << line << '\n';
 		return true;
 	}
 	return false;

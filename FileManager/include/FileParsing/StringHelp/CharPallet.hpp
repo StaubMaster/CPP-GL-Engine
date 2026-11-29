@@ -32,7 +32,7 @@ struct CharPallet
 	std::string		Leave(const std::string & str) const;
 	std::string		Erase(const std::string & str) const;
 
-	Container::Array<std::string>	EraseSplit(const std::string & str) const;
+	Container::Array<std::string>	EraseSplit(const std::string & str, bool keep_empty = false) const;
 };
 
 #endif

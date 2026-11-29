@@ -3,7 +3,7 @@
 #include "DirectoryInfo.hpp"
 
 #include "Image.hpp"
-#include "FileParsing/ByteBlock.hpp"
+#include "FileParsing/Binary/ByteBlock.hpp"
 #include "FileFormat/PNG/PNG.hpp"
 #include "FileFormat/BitMap/BitMap.hpp"
 

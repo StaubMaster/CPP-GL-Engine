@@ -9,32 +9,47 @@ class Args;
 
 namespace Exception
 {
-class Fatal : public TextExceptionBase
+class CommandEmpty : public TextExceptionBase
 {
-	public: Fatal();
-	public: Fatal(const Args & cmd_args);
-	public: Fatal(const Args & cmd_args, const char * description);
+	public: CommandEmpty(const char * func);
 };
-class Unknown : public TextExceptionBase
+
+class CommandGeneric: public TextExceptionBase
 {
-	public: Unknown(const Args & cmd_args);
+	public: CommandGeneric(const Args & cmd_args);
+	public: CommandGeneric(const Args & cmd_args, const char * description);
 };
-class NotImplemented : public TextExceptionBase
+class CommandUnknown : public TextExceptionBase
 {
-	public: NotImplemented(const Args & cmd_args);
+	public: CommandUnknown(const Args & cmd_args);
 };
-class InvalidArgumentCount : public TextExceptionBase
+class CommandReserved : public TextExceptionBase
 {
-	public: InvalidArgumentCount(const Args & cmd_args, const char * comparison);
+	public: CommandReserved(const Args & cmd_args);
 };
-class InvalidArgument : public TextExceptionBase
+class CommandInvalid: public TextExceptionBase
 {
-	public: InvalidArgument(const Args & cmd_args, unsigned int idx);
-	public: InvalidArgument(const Args & cmd_args, unsigned int idx, const char * description);
+	public: CommandInvalid(const Args & cmd_args);
+	public: CommandInvalid(const Args & cmd_args, const char * description);
 };
-class InvalidState : public TextExceptionBase
+
+class ArgumentGeneric: public TextExceptionBase
 {
-	public: InvalidState(const Args & cmd_args, const char * description);
+	public: ArgumentGeneric(const Args & cmd_args, unsigned int idx);
+	public: ArgumentGeneric(const Args & cmd_args, unsigned int idx, const char * description);
+};
+class ArgumentInvalidIndex : public TextExceptionBase
+{
+	public: ArgumentInvalidIndex(const Args & cmd_args, unsigned int idx);
+};
+class ArgumentInvalidCount : public TextExceptionBase
+{
+	public: ArgumentInvalidCount(const Args & cmd_args, const char * comparison);
+};
+class ArgumentInvalid : public TextExceptionBase
+{
+	public: ArgumentInvalid(const Args & cmd_args, unsigned int idx);
+	public: ArgumentInvalid(const Args & cmd_args, unsigned int idx, const char * description);
 };
 };
 };

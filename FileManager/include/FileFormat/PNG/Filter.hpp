@@ -3,7 +3,7 @@
 
 # include "IHDR.hpp"
 # include "ValueType/Vector/U2.hpp"
-# include "FileParsing/ByteStreamQueue.hpp"
+# include "FileParsing/Binary/ByteStreamQueue.hpp"
 # include "PNG.hpp"
 
 class	Image;

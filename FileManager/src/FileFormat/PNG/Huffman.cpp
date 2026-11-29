@@ -1,6 +1,6 @@
 #include "FileFormat/PNG/Huffman.hpp"
 
-#include "FileParsing/BitStreamGetter.hpp"
+#include "FileParsing/Binary/BitStreamGetter.hpp"
 #include "FileParsing/DebugManager.hpp"
 
 #include <iostream>

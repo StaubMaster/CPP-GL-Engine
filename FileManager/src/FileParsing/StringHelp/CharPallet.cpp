@@ -104,16 +104,30 @@ std::string CharPallet::Erase(const std::string & str) const
 }
 
 #include "Generics/Container/Binary.hpp"
-Container::Array<std::string> CharPallet::EraseSplit(const std::string & str) const
+Container::Array<std::string> CharPallet::EraseSplit(const std::string & str, bool keep_empty) const
 {
 	Container::Binary<std::string> segments;
 	StringRange range;
-	range.Index0 = FindNextNot(str, 0);
+	if (!keep_empty)
+	{
+		range.Index0 = FindNextNot(str, 0);
+	}
+	else
+	{
+		range.Index0 = 0;
+	}
 	range.Index1 = FindNext(str, range.Index0);
 	while (range.Index1 != std::string::npos)
 	{
 		segments.Insert(range.LeaveInEx(str));
-		range.Index0 = FindNextNot(str, range.Index1);
+		if (!keep_empty)
+		{
+			range.Index0 = FindNextNot(str, range.Index1);
+		}
+		else
+		{
+			range.Index0 = range.Index1 + 1;
+		}
 		range.Index1 = FindNext(str, range.Index0);
 	}
 	if (range.Index0 != std::string::npos)

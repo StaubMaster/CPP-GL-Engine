@@ -2,7 +2,7 @@
 # define BYTE_STREAM_BASE_HPP
 
 # include "uint.hpp"
-# include "FileParsing/ByteBlock.hpp"
+# include "FileParsing/Binary/ByteBlock.hpp"
 
 # include <exception>
 # include <string>

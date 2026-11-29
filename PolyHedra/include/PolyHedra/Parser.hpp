@@ -78,9 +78,20 @@ struct PolyHedraParser : public TextCommand::Loop
 	*/
 	// each Command takes different Flags
 
+
+
+	/* Formats
+		Variable
+		Flesh
+		Skin
+		FleshParameter
+		SkinParameter ?
+		Verbose
+	*/
 	void	CommandsDefault();
 	void	CommandsLegacy();
 	void	CommandsNormal();
+	void	CommandsSkin();
 	//		CommandsParameter();
 
 
@@ -110,8 +121,8 @@ struct PolyHedraParser : public TextCommand::Loop
 
 
 
-	~PolyHedraParser();
-	PolyHedraParser();
+	~PolyHedraParser() = default;
+	PolyHedraParser() = default;
 
 
 
@@ -153,8 +164,6 @@ struct PolyHedraParser : public TextCommand::Loop
 	//void	PolyHedra_Put(const TextCommand::Args & cmd_args);
 
 
-
-	void	CommandsSkin();
 
 	unsigned int	TextureIndex;
 	unsigned int	TextureVertexIndex;

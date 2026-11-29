@@ -3,32 +3,40 @@
 
 # include "Generics/Container/Binary.hpp"
 
+//class FileInfo;
+//class DirectoryInfo;
 # include "FileInfo.hpp"
+# include "DirectoryInfo.hpp"
+
+#include "FileParsing/TextCommand/ArgsStream.hpp"
 
 namespace TextCommand
 {
 class Args;
 class Func;
-
-// seperate FuncSelector
 struct Loop
 {
-	FileInfo	File;
+	FileInfo					File;
+	TextCommand::ArgsStream		Stream;
+	void	ParseFile(const FileInfo & file);
+	//void	ParseText(const std::string & text);
+
+
 
 	unsigned int	ExceptionCount = 0;
 
+
+
 	Container::Binary<TextCommand::Func *>	Commands;
+	void	CommandsClear();
+	void	CommandsParse(const TextCommand::Args & cmd_args);
+
+
 
 	~Loop();
 	Loop() = default;
 	Loop(const Loop & other) = delete;
 	Loop & operator=(const Loop & other) = delete;
-
-	void	Clear();
-
-	void	Parse(const TextCommand::Args & cmd_args);
-
-	void	ParseFile();
 };
 };
 

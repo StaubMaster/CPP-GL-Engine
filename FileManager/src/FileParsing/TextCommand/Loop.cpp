@@ -8,17 +8,22 @@
 
 
 
-TextCommand::Loop::~Loop()
+void TextCommand::Loop::ParseFile(const FileInfo & file)
 {
-	for (unsigned int i = 0; i < Commands.Count(); i++)
+	File = file;
+	Stream.Change(file.LoadText());
+	//std::cout << "Parsing File " << file.Path << " ....\n";
+	TextCommand::Args cmd_args;
+	while (Stream.Continue(cmd_args))
 	{
-		delete Commands[i];
+		CommandsParse(cmd_args);
 	}
+	//std::cout << "Parsing File " << file.Path << " done\n";
 }
 
 
 
-void TextCommand::Loop::Clear()
+void TextCommand::Loop::CommandsClear()
 {
 	for (unsigned int i = 0; i < Commands.Count(); i++)
 	{
@@ -26,14 +31,12 @@ void TextCommand::Loop::Clear()
 	}
 	Commands.Clear();
 }
-void TextCommand::Loop::Parse(const TextCommand::Args & cmd_args)
+void TextCommand::Loop::CommandsParse(const TextCommand::Args & cmd_args)
 {
 	try
 	{
-		if (cmd_args.Name() == "")
-		{
-			return;
-		}
+		if (cmd_args.Empty()) { return; }
+		if (cmd_args.Name() == "") { return; }
 		for (unsigned int i = 0; i < Commands.Count(); i++)
 		{
 			const TextCommand::Func & cmd_func = *Commands[i];
@@ -42,33 +45,26 @@ void TextCommand::Loop::Parse(const TextCommand::Args & cmd_args)
 				return;
 			}
 		}
-		throw TextCommand::Exception::Unknown(cmd_args);
+		throw TextCommand::Exception::CommandUnknown(cmd_args);
 	}
 	catch (std::exception & ex)
 	{
+		// show line
 		if (ExceptionCount == 0)
 		{
 			std::cerr << "Exception in " << File.Path << '\n';
 		}
-		std::cerr << ex.what() << " caused by " << cmd_args << '\n';
+		std::cerr << "Line:" << Stream.LineIndex() << ": " << ex.what() << " caused by " << cmd_args << '\n';
 		ExceptionCount++;
 	}
 }
 
 
 
-#include "FileInfo.hpp"
-#include "FileParsing/TextCommand/ArgsStream.hpp"
-void TextCommand::Loop::ParseFile()
+TextCommand::Loop::~Loop()
 {
-	//std::cout << "Parsing File " << file.Path << " ....\n";
-
-	TextCommand::ArgsStream stream(File.LoadText());
-	TextCommand::Args cmd_args;
-	while (stream.Continue(cmd_args))
+	for (unsigned int i = 0; i < Commands.Count(); i++)
 	{
-		Parse(cmd_args);
+		delete Commands[i];
 	}
-
-	//std::cout << "Parsing File " << file.Path << " done\n";
 }

@@ -1,4 +1,4 @@
-#include "FileParsing/ByteBlock.hpp"
+#include "FileParsing/Binary/ByteBlock.hpp"
 #include <iostream>
 
 

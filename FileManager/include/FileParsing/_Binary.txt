@@ -1,0 +1,10 @@
+
+move
+	ByteBlock
+	ByteStream
+	BitStream
+
+into Binary folder
+
+since that is used for Binary File Parsing
+in contrast with Text File Parsing

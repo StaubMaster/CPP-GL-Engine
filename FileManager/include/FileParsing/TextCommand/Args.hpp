@@ -18,9 +18,10 @@ class Args
 
 	public:
 	std::string		ToString(unsigned int idx) const;
-	unsigned int	ToUInt32(unsigned int idx) const;
-	int				ToInt32(unsigned int idx) const;
+	unsigned int	ToUInt(unsigned int idx) const;
+	int				ToSInt(unsigned int idx) const;
 	float			ToFloat(unsigned int idx) const;
+	Args			ToArgs(unsigned int idx) const;
 
 	public:
 	~Args() = default;
@@ -30,7 +31,6 @@ class Args
 
 	public:
 	void	Split(const std::string & str);
-	Args	Split(unsigned int idx) const;
 };
 };
 
