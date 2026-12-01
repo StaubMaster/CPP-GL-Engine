@@ -80,7 +80,7 @@ struct PolyHedraParser : public TextCommand::Loop
 
 
 
-	/* Formats
+	/* Format: (allow Format Command to take arbitrary Array)
 		Variable
 		Flesh
 		Skin
@@ -116,8 +116,9 @@ struct PolyHedraParser : public TextCommand::Loop
 
 
 	PolyHedra *					Object = nullptr;
-	const PolyHedraParser *		Parser = nullptr; // only need Variables
 	PolyHedraManager *			Manager = nullptr;
+	const PolyHedraParser *		Parser = nullptr; // only needed for Parameter Variables
+	//PolyHedraEntry *			Entry = nullptr; // only needed for IsAutomatic
 
 
 
@@ -128,7 +129,6 @@ struct PolyHedraParser : public TextCommand::Loop
 
 	void	Check_Type(const TextCommand::Args & cmd_args);
 	void	Change_Format(const TextCommand::Args & cmd_args);
-	// Format: Verbose		full function name
 
 	void	New_Skin(const TextCommand::Args & cmd_args);
 
