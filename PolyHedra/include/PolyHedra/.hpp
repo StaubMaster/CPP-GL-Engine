@@ -8,7 +8,7 @@ struct Trans3D;
 
 # include <string>
 
-class PolyHedra // rename to PolyHedraData ?
+class PolyHedra // rename to PolyHedraData
 {
 	public:
 	PolyHedraFlesh		Flesh;
@@ -19,7 +19,7 @@ class PolyHedra // rename to PolyHedraData ?
 	void	Combine(const PolyHedra & other, const Trans3D & trans);
 
 	public:
-	bool	IsAutomatic = false; // this refers to the File. put in PolyHedraEntry ?
+	bool	IsAutomatic = false; // store in Manager::Entry ?
 
 	public:
 	std::string		ToInfo() const; // put in Manager::Entry ?
