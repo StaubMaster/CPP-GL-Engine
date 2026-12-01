@@ -116,8 +116,19 @@ struct PolyHedraParser : public TextCommand::Loop
 
 
 	PolyHedra *					Object = nullptr;
-	const PolyHedraParser *		Parser = nullptr; // only need Variables
 	PolyHedraManager *			Manager = nullptr;
+	const PolyHedraParser *		Parser = nullptr; // only needed for Variables
+	//PolyHedraEntry *			Entry = nullptr; // only needed for IsAutomatic
+
+	/* missing Manager
+		no Entry
+		no loading other PolyHedras
+	*/
+	/* Type : Manual , Automatic
+		this refers to if the File should be overridden
+		but the Source File is stored in Entry, not PolyHedra
+		so this should be stored in Entry
+	*/
 
 
 
@@ -161,7 +172,6 @@ struct PolyHedraParser : public TextCommand::Loop
 	void	Parameter_File(const TextCommand::Args & cmd_args);
 
 	void	PolyHedra_Combine(const TextCommand::Args & cmd_args);
-	//void	PolyHedra_Put(const TextCommand::Args & cmd_args);
 
 
 
@@ -174,7 +184,6 @@ struct PolyHedraParser : public TextCommand::Loop
 	void	Skin_Parse_Type(const TextCommand::Args & cmd_args);
 	void	Skin_Parse_Format(const TextCommand::Args & cmd_args);
 
-	//void	Skin_Parse_Name(const TextCommand::Args & cmd_args);
 	void	Skin_Parse_Size(const TextCommand::Args & cmd_args);
 	void	Skin_Parse_Image(const TextCommand::Args & cmd_args);
 

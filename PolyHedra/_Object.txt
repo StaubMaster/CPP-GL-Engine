@@ -1,0 +1,15 @@
+
+PolyHedraObject
+{
+	File			File;
+	Entry *			Entry;
+}
+
+storing the PolyHedra directly is inconvenient ?
+store File
+then look for Entry with that File
+then look for PolyHedra of that Entry
+
+so that you can just store the File and dont need to store the PolyHedra itself
+
+

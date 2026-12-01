@@ -87,6 +87,8 @@ struct VariableMemory
 		Get(name, data);
 		return data;
 	}
+	// Ref function that return a referance to Data
+	// maybe also a Ptr function that returns a Pointer, and null if the name does not exist
 };
 
 #endif
