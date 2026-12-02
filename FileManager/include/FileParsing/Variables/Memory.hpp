@@ -153,6 +153,8 @@ struct VariableMemory
 			return &(entry_type -> Data);
 		}
 	}
+	// Ref function that return a referance to Data
+	// maybe also a Ptr function that returns a Pointer, and null if the name does not exist
 };
 
 #endif

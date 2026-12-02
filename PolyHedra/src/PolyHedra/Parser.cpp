@@ -305,7 +305,7 @@ void PolyHedraParser::Change_Variable(const TextCommand::Args & cmd_args)
 		FileInfo file = File.Directory().File(cmd_args.ToString(2).c_str());
 		if (!file.Exists()) { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 0, "Bad PolyHedra File"); } // this is not InvalidArgument. this is generic error
 
-		PolyHedra * polyhedra  = Manager -> Take_Data(file);
+		PolyHedra * polyhedra = Manager -> Take_Data(file);
 		Variables.Set(name, polyhedra);
 	}
 }
@@ -948,16 +948,6 @@ void PolyHedraParser::PolyHedra_Combine(const TextCommand::Args & cmd_args)
 
 	Object -> Combine(*ToVariable<PolyHedra*>(cmd_args, 0), ToVariable<Trans3D>(cmd_args, 1));
 }
-/*void PolyHedraParser::PolyHedra_Put(const TextCommand::Args & cmd_args)
-{
-	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 1"); }
-	if (Manager == nullptr) { throw TextCommand::Exception::CommandInvalid(cmd_args, "Manager missing for Other"); }
-
-	PolyHedra::PolyHedraOther polyhedra_other;
-	polyhedra_other.Object = ToVariable<PolyHedra*>(cmd_args, 0);
-	polyhedra_other.Trans = ToVariable<Trans3D>(cmd_args, 1);
-	Object -> Others.Insert(polyhedra_other);
-}*/
 
 
 
@@ -990,12 +980,6 @@ void PolyHedraParser::Skin_Parse_Format(const TextCommand::Args & cmd_args)
 	if (cmd_args.ToString(0) != "S_2025_10_27") { throw TextCommand::Exception::ArgumentInvalid(cmd_args, 0); }
 }
 
-/*void PolyHedraParser::Skin_Parse_Name(const TextCommand::Args & cmd_args)
-{
-	if (!(cmd_args.Count() == 1)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 1"); }
-
-	Object -> Skin.Name = cmd_args.ToString(0);
-}*/
 void PolyHedraParser::Skin_Parse_Size(const TextCommand::Args & cmd_args)
 {
 	if (!(cmd_args.Count() == 2)) { throw TextCommand::Exception::ArgumentInvalidCount(cmd_args, "n == 2"); }
