@@ -41,6 +41,21 @@ void BoxF3::Consider(const VectorF3 & vec)
 	Min = Min.Min(vec);
 	Max = Max.Max(vec);
 }
+void BoxF3::Consider(const BoxF3 & box)
+{
+	Consider(box.Min);
+	Consider(box.Max);
+}
+
+
+
+VectorF3 BoxF3::Clamp(const VectorF3 & vec) const
+{
+	VectorF3 temp = vec;
+	temp = Min.Max(temp);
+	temp = Max.Min(temp);
+	return temp;
+}
 
 
 

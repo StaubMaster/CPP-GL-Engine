@@ -39,8 +39,22 @@ BoxF1 BoxF1::InverseLimit()
 void BoxF1::Consider(const float & vec)
 {
 	if (vec < Min) { Min = vec; }
-
 	if (vec > Max) { Max = vec; }
+}
+void BoxF1::Consider(const BoxF1 & box)
+{
+	Consider(box.Min);
+	Consider(box.Max);
+}
+
+
+
+float BoxF1::Clamp(const float & vec) const
+{
+	float temp = vec;
+	if (vec < Min) { temp = Min; }
+	if (vec > Max) { temp = Max; }
+	return temp;
 }
 
 

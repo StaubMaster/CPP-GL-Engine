@@ -31,6 +31,9 @@ struct BoxI3
 	void	Consider(const VectorI3 & vec);
 	void	Consider(const BoxI3 & box);
 
+	VectorI3	Clamp(const VectorI3 & vec) const;
+	VectorI3	Modulate(const VectorI3 & vec) const;
+
 	Bool3	IsNormal() const;
 	BoxI3	Normalize() const;
 

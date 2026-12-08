@@ -1,7 +1,12 @@
 
-Vector Clamp(Vector)
-Vector Modulate(Vector)
-
 Vector Normalize(Vector)
 DeNormalize
 Normalize
+
+Normalize means normalizing into a range
+	Vector == Min returns -1
+	Vector == Max returns +1
+make absulute and relative functions for [0;1] and [-1;+1]
+
+also Box already has "IsNormal" and "Normalize"
+which refer to if Min >= Max, which should probably have a different name

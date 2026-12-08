@@ -31,6 +31,9 @@ struct BoxF1
 	void	Consider(const float & vec);
 	void	Consider(const BoxF1 & box);
 
+	float	Clamp(const float & vec) const;
+	float	Modulate(const float & vec) const;
+
 	bool	IsNormal() const;
 	BoxF1	Normalize() const;
 

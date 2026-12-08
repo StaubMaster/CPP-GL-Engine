@@ -41,6 +41,21 @@ void BoxI2::Consider(const VectorI2 & vec)
 	Min = Min.Min(vec);
 	Max = Max.Max(vec);
 }
+void BoxI2::Consider(const BoxI2 & box)
+{
+	Consider(box.Min);
+	Consider(box.Max);
+}
+
+
+
+VectorI2 BoxI2::Clamp(const VectorI2 & vec) const
+{
+	VectorI2 temp = vec;
+	temp = Min.Max(temp);
+	temp = Max.Min(temp);
+	return temp;
+}
 
 
 

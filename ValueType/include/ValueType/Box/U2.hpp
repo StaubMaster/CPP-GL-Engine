@@ -31,6 +31,9 @@ struct BoxU2
 	void	Consider(const VectorU2 & vec);
 	void	Consider(const BoxU2 & box);
 
+	VectorU2	Clamp(const VectorU2 & vec) const;
+	VectorU2	Modulate(const VectorU2 & vec) const;
+
 	Bool2	IsNormal() const;
 	BoxU2	Normalize() const;
 
