@@ -4,8 +4,6 @@
 # include "NormalPosition.hpp"
 # include "PixelPosition.hpp"
 
-# include "ValueType/Vector/F2.hpp"
-
 struct DisplaySize;
 
 // allways from Bottom Right
@@ -15,17 +13,12 @@ struct DisplayPosition
 	PixelPosition	Window;
 	PixelPosition	Buffer;
 
-	~DisplayPosition();
-	DisplayPosition();
+	~DisplayPosition() = default;
+	DisplayPosition() = default;
+	DisplayPosition(const DisplayPosition & other) = default;
+	DisplayPosition & operator=(const DisplayPosition & other) = default;
 
-	DisplayPosition(const DisplayPosition & other);
-	DisplayPosition & operator=(const DisplayPosition & other);
-
-//	void ChangeWindowCorner(VectorF2 pos, DisplaySize size);
-	void ChangeNormalRel(VectorF2 pos, DisplaySize size);
-
-//	static DisplayPosition FromWindowCorner(VectorF2 pos, DisplaySize size);
-	static DisplayPosition FromNormalRel(VectorF2 pos, DisplaySize size);
+	VectorF2	ToNormalRel(const DisplaySize & size) const;
 };
 
 #endif

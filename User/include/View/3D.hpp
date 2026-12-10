@@ -6,18 +6,23 @@
 # include "ValueType/Ray/F3.hpp"
 # include "ValueType/Matrix/4x4.hpp"
 
+// Nothing here needs to be optimized, since this gets done once per Frame ?
 struct View3D // move to Display ?
 {
-	Trans3D	Trans;
+	Trans3D		Trans;
+	VectorF3	Offset;
+
 	RayF3	Ray;
+	void	RayUpdate(const VectorF2 & cursor);
 
 	::Depth	Depth;
-	Angle	FOV;	//make a VectorF2 for different X and Y angle ?
+	Angle	FOV; // seperate X Y
 
 	// DisplaySize
 	// ViewRay depends on CursorPosition in WindowSize
 
 	Matrix4x4	Matrix;
+	void		MatrixUpdate();
 
 
 
@@ -25,8 +30,6 @@ struct View3D // move to Display ?
 	View3D() = default;
 	View3D(const View3D & other) = default;
 	View3D & operator=(const View3D & other) = default;
-
-	static View3D	Default();
 
 
 
@@ -40,6 +43,7 @@ struct View3D // move to Display ?
 
 
 
+	// Projecting needs DisplaySize
 	//VectorF3	Project(const VectorF3 & vec) const;
 
 

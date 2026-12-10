@@ -11,31 +11,20 @@ struct DisplaySize
 	AspectRatio	Ratio;
 	PixelSize	Window;
 	PixelSize	Buffer;
-//	VectorF2		Scale;	// Window vs Buffer
+	//VectorF2	Scale; // Window vs Buffer
 
-	~DisplaySize();
-	DisplaySize();
+	~DisplaySize() = default;
+	DisplaySize() = default;
+	DisplaySize(const DisplaySize & other) = default;
+	DisplaySize & operator=(const DisplaySize & other) = default;
 
-	DisplaySize(const DisplaySize & other);
-	DisplaySize & operator=(const DisplaySize & other);
+	DisplaySize(const VectorF2 & windowSize, const VectorF2 & bufferSize);
+	void	Change(const VectorF2 & windowSize, const VectorF2 & bufferSize);
 
-	DisplaySize(VectorF2 windowSize, VectorF2 bufferSize);
-
-	void Change(VectorF2 windowSize, VectorF2 bufferSize);
-
-	VectorF2 Convert(DisplayPosition pos) const;
-	DisplayPosition Convert(VectorF2 pos) const;
-
-
-
-	DisplayPosition		PosFromWindowFull(VectorF2 pos) const;
-	DisplayPosition		PosFromBufferFull(VectorF2 pos) const;
-	DisplayPosition		PosFromNormalRel(VectorF2 pos) const;
-	DisplayPosition		PosFromNormalAbs(VectorF2 pos) const;
-
-	//DisplaySize		SizeFromBufferFull(VectorF2 size) const;
-	//DisplaySize		SizeFromNormalAbs(VectorF2 size) const;
-	//DisplaySize		SizeFromNormalRel(VectorF2 size) const;
+	DisplayPosition		PosFromWindowFull(const VectorF2 & pos) const;
+	DisplayPosition		PosFromBufferFull(const VectorF2 & pos) const;
+	DisplayPosition		PosFromNormalRel(const VectorF2 & pos) const;
+	DisplayPosition		PosFromNormalAbs(const VectorF2 & pos) const;
 };
 
 #endif

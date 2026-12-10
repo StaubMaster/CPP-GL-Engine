@@ -1,27 +1,32 @@
 #include "View/3D.hpp"
 
+#include "ValueType/Vector/F2.hpp"
 
 
-/*View3D::View3D()
-	: Trans()
-	, Depth(
-		DepthFactors(0.1f, 1000.0f),
-		RangeF(0.8f, 1.0f),
-		ColorF4(0.5f, 0.5f, 0.5f)
-	)
-	, FOV(Angle::Degrees(90))
-{ }*/
 
-View3D View3D::Default()
+void View3D::RayUpdate(const VectorF2 & cursor)
 {
-	View3D view;
-	view.Depth = ::Depth(
-		DepthFactors(0.1f, 1000.0f),
-		RangeF(0.8f, 1.0f),
-		ColorF4(0.5f, 0.5f, 0.5f)
+	float fov_factor = 1.0f / (FOV / 2.0f).Tan();
+	Ray.Pos = Trans.Position;
+	Ray.Dir = Trans.Rotation.forward(
+		VectorF3(
+			cursor.X * fov_factor,
+			cursor.Y * fov_factor,
+			1)
+		);
+}
+
+
+
+void View3D::MatrixUpdate()
+{
+	//Trans3D trans = Trans;
+	//trans.Position -= trans.Rotation.forward(Offset);
+	//Matrix = Matrix4x4::TransformReverse(trans);
+
+	Matrix = Matrix4x4::TransformReverse(
+		Trans3D(Trans.Position - Trans.Rotation.forward(Offset), Trans.Rotation)
 	);
-	view.FOV = Angle::Degrees(90);
-	return view;
 }
 
 
