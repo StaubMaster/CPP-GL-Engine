@@ -52,9 +52,6 @@ struct RangeF;
 struct ColorF4;
 struct ColorU4;
 
-struct View2D;
-struct View3D;
-
 struct LightBase;
 struct LightPoint;
 struct LightDirection;

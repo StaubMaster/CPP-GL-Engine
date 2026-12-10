@@ -54,9 +54,6 @@ FILES := \
 	Light/Direction.cpp \
 	Light/Spot.cpp \
 \
-	View/2D.cpp \
-	View/3D.cpp \
-\
 	Color/U4.cpp \
 	Color/F4.cpp \
 \

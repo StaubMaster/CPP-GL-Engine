@@ -28,6 +28,9 @@ FILES := \
 	MouseState.cpp \
 	MouseManager.cpp \
 	KeyBoardManager.cpp \
+\
+	../View/2D.cpp \
+	../View/3D.cpp \
 
 ################################################################
 

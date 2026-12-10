@@ -1,10 +1,8 @@
-#include "ValueType/View/3D.hpp"
+#include "View/3D.hpp"
 
 
 
-View3D::~View3D() { }
-
-View3D::View3D()
+/*View3D::View3D()
 	: Trans()
 	, Depth(
 		DepthFactors(0.1f, 1000.0f),
@@ -12,13 +10,17 @@ View3D::View3D()
 		ColorF4(0.5f, 0.5f, 0.5f)
 	)
 	, FOV(Angle::Degrees(90))
-{ }
-
-
+{ }*/
 
 View3D View3D::Default()
 {
 	View3D view;
+	view.Depth = ::Depth(
+		DepthFactors(0.1f, 1000.0f),
+		RangeF(0.8f, 1.0f),
+		ColorF4(0.5f, 0.5f, 0.5f)
+	);
+	view.FOV = Angle::Degrees(90);
 	return view;
 }
 

@@ -52,9 +52,6 @@
 # include "ValueType/Color/U4.hpp"
 # include "ValueType/Color/U4.hpp"
 
-# include "ValueType/View/2D.hpp"
-# include "ValueType/View/3D.hpp"
-
 # include "ValueType/Light/Base.hpp"
 # include "ValueType/Light/Point.hpp"
 # include "ValueType/Light/Direction.hpp"
