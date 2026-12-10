@@ -1,0 +1,17 @@
+
+when a Multiform is looking for a Uniform in a UniformLayout
+and no Uniform of that name is found, look for the Name in the Shader
+if the Name exists, add a dynamic Uniform to the UniformLayout
+
+the Uniform needs the corrent Type
+so the Multiform needs to know the Uniform Type
+
+TypeDef Multiforms do not take Uniform Type as parameter
+
+
+
+if the UniformLayout can be constructed with the MultiformLayout
+then what is the point of having an explicite UniformLayout ?
+
+keep it for Lecacy reasons
+and sometimes you only have 1 Shader
