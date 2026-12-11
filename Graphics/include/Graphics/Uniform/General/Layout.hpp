@@ -15,7 +15,8 @@ class Buffer;
 class Layout
 {
 	private:
-	Container::Binary<Base*>	Uniforms;
+	Container::Binary<Base *>	Uniforms;
+	void	mDelete();
 	public:
 	bool	IsDynamic = false; // delete with Shader
 	public:
@@ -42,14 +43,14 @@ class Layout
 	void	Bind();
 
 	public:
-	void	Find();
-	void	Find(Multiform::Base & multiform);
+	void	Locate();
+	Base *	Find(const std::string & name) const;
 
 	public:
 	void	UpdateData();
 
 	public:
-	void	Bind(Buffer & uniform, GL::BlockBinding binding);
+	void	BindBlock(Buffer & uniform, GL::BlockBinding binding);
 
 
 

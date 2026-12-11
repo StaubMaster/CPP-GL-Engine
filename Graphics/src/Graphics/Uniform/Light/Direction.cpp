@@ -4,12 +4,12 @@
 
 
 Uniform::LightDirection::LightDirection(std::string name, bool is_dynamic)
-	: TypeBase(name, is_dynamic)
+	: Type(name, is_dynamic)
 	, Base(Name + ".Base")
 	, Dir(Name + ".Direction")
 { }
 Uniform::LightDirection::LightDirection(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: TypeBase(layout, name, is_dynamic)
+	: Type(layout, name, is_dynamic)
 	, Base(layout, Name + ".Base")
 	, Dir(layout, Name + ".Direction")
 { }
@@ -19,5 +19,5 @@ Uniform::LightDirection::LightDirection(Uniform::Layout & layout, std::string na
 void Uniform::LightDirection::Put(const ::LightDirection & obj)
 {
 	Base.Put(obj.Base);
-	Dir.Put(obj.Dir);
+	Dir.PutData(obj.Dir);
 }

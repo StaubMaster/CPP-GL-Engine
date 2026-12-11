@@ -1,7 +1,7 @@
 #ifndef  UNIFORM_DISPLAY_SIZE_HPP
 # define UNIFORM_DISPLAY_SIZE_HPP
 
-# include "Graphics/Uniform/General/TypeBase.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/AspectRatio.hpp"
 # include "Graphics/Uniform/PixelSize.hpp"
 
@@ -9,7 +9,7 @@ struct DisplaySize;
 
 namespace Uniform
 {
-class DisplaySize : public Uniform::TypeBase<::DisplaySize>
+class DisplaySize : public Uniform::Type<::DisplaySize>
 {
 	private:
 	Uniform::AspectRatio	Ratio;

@@ -1,14 +1,14 @@
 #ifndef  UNIFORM_ASPECT_RATIO_HPP
 # define UNIFORM_ASPECT_RATIO_HPP
 
-# include "Graphics/Uniform/General/TypeBase.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/TypeDefs/VectorF2.hpp"
 
 struct AspectRatio;
 
 namespace Uniform
 {
-class AspectRatio : public Uniform::TypeBase<::AspectRatio>
+class AspectRatio : public Uniform::Type<::AspectRatio>
 {
 	private:
 	Uniform::VectorF2	Value;

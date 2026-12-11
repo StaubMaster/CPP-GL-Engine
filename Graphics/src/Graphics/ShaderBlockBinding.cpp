@@ -3,9 +3,6 @@
 
 
 
-ShaderBlockBinding::~ShaderBlockBinding()
-{ }
-
 ShaderBlockBinding::ShaderBlockBinding(::Shader::Base & shader, GL::BlockBinding binding)
 	: Shader(shader)
 	, Binding(binding)
@@ -13,7 +10,7 @@ ShaderBlockBinding::ShaderBlockBinding(::Shader::Base & shader, GL::BlockBinding
 
 
 
-void ShaderBlockBinding::Bind(GL::BlockIndex index)
+void ShaderBlockBinding::Bind(GL::BlockIndex index) const
 {
 	Shader.BindUniformBlockIndex(index, Binding);
 }

@@ -8,11 +8,11 @@
 
 
 
-void Uniform::Layout::Clear()
+void Uniform::Layout::mDelete()
 {
-	unsigned int idx = 0xFFFFFFFF;
+	/*unsigned int idx = 0xFFFFFFFF;
 	unsigned int temp = 0xFFFFFFFF;
-	for (unsigned int i = 0; i < Uniforms.Count(); i++)
+	for (unsigned int i = idx + 1; i < Uniforms.Count(); i++)
 	{
 		if (Uniforms[i] -> IsDynamic)
 		{
@@ -20,9 +20,10 @@ void Uniform::Layout::Clear()
 			break;
 		}
 	}
-	while (temp != 0xFFFFFFFF)
+	idx = temp;
+	// make this a do while loop
+	while (idx != 0xFFFFFFFF)
 	{
-		idx = temp;
 		temp = 0xFFFFFFFF;
 		for (unsigned int i = idx + 1; i < Uniforms.Count(); i++)
 		{
@@ -33,7 +34,33 @@ void Uniform::Layout::Clear()
 			}
 		}
 		delete Uniforms[idx];
+		idx = temp;
+	}*/
+
+	unsigned int idx = 0xFFFFFFFF;
+	do
+	{
+		unsigned int temp = 0xFFFFFFFF;
+		for (unsigned int i = idx + 1; i < Uniforms.Count(); i++)
+		{
+			if (Uniforms[i] -> IsDynamic)
+			{
+				temp = i;
+				break;
+			}
+		}
+		if (idx != 0xFFFFFFFF)
+		{
+			delete Uniforms[idx];
+		}
+		idx = temp;
 	}
+	while (idx != 0xFFFFFFFF);
+}
+
+void Uniform::Layout::Clear()
+{
+	mDelete();
 	Uniforms.Clear();
 }
 void Uniform::Layout::Put(Uniform::Base & uniform)
@@ -59,30 +86,7 @@ void Uniform::Layout::AssignShader(::Shader::Base & shader)
 
 Uniform::Layout::~Layout()
 {
-	unsigned int idx = 0xFFFFFFFF;
-	unsigned int temp = 0xFFFFFFFF;
-	for (unsigned int i = 0; i < Uniforms.Count(); i++)
-	{
-		if (Uniforms[i] -> IsDynamic)
-		{
-			temp = i;
-			break;
-		}
-	}
-	while (temp != 0xFFFFFFFF)
-	{
-		idx = temp;
-		temp = 0xFFFFFFFF;
-		for (unsigned int i = idx + 1; i < Uniforms.Count(); i++)
-		{
-			if (Uniforms[i] -> IsDynamic)
-			{
-				temp = i;
-				break;
-			}
-		}
-		delete Uniforms[idx];
-	}
+	mDelete();
 }
 
 Uniform::Layout::Layout(Shader::Base & shader)
@@ -109,25 +113,26 @@ void Uniform::Layout::Bind()
 
 
 
-void Uniform::Layout::Find()
+void Uniform::Layout::Locate()
 {
 	if (Shader == nullptr) { return; }
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniforms[i] -> Find(*Shader);
+		Uniforms[i] -> Locate(*Shader);
 	}
 }
 
-void Uniform::Layout::Find(Multiform::Base & multiform)
+Uniform::Base * Uniform::Layout::Find(const std::string & name) const
 {
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
 		Uniform::Base * uniform = Uniforms[i];
-		if (multiform.Name == uniform -> Name)
+		if (uniform -> Name == name)
 		{
-			multiform.Uniforms.Insert(uniform);
+			return uniform;
 		}
 	}
+	return nullptr;
 }
 
 
@@ -147,7 +152,7 @@ void Uniform::Layout::UpdateData()
 	}
 }
 
-void Uniform::Layout::Bind(Buffer & uniform, GL::BlockBinding binding)
+void Uniform::Layout::BindBlock(Buffer & uniform, GL::BlockBinding binding)
 {
 	if (Shader != nullptr)
 	{

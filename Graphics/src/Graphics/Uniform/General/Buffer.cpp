@@ -7,25 +7,26 @@
 
 
 Uniform::Buffer::Buffer(std::string name, bool is_dynamic)
-	: Uniform::Base(name, is_dynamic)
+	: Type(name, is_dynamic)
 	, Index(-1)
 { }
 Uniform::Buffer::Buffer(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Uniform::Base(layout, name, is_dynamic)
+	: Type(layout, name, is_dynamic)
 	, Index(-1)
 { }
 
 
 
-void Uniform::Buffer::Find(Shader::Base & shader)
+void Uniform::Buffer::Locate(Shader::Base & shader)
 {
 	Index = shader.FindUniformBlockIndex(Name.c_str());
 }
 
 
 
-void Uniform::Buffer::PutVoid(const void * val)
+void Uniform::Buffer::Put(const ShaderBlockBinding & data)
 {
-	ShaderBlockBinding * shader_block_binding = (ShaderBlockBinding *)val;
-	shader_block_binding -> Bind(Index);
+	//ShaderBlockBinding * shader_block_binding = (ShaderBlockBinding *)val;
+	//shader_block_binding -> Bind(Index);
+	data.Bind(Index);
 }

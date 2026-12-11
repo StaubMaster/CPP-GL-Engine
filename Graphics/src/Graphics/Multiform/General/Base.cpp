@@ -8,26 +8,39 @@
 Multiform::Base::Base(std::string name)
 	: Name(name)
 { }
-Multiform::Base::~Base()
-{ }
 
 
 
-/*void Multiform::Base::FindUniforms(Uniform::Layout & layout)
+void Multiform::Base::Clear()
 {
-	for (unsigned int u = 0; u < layout.Uniforms.Count(); u++)
+	Uniforms.Clear();
+}
+void Multiform::Base::ClearUniform(Uniform::Base * uniform)
+{
+	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniform::Base * uni = layout.Uniforms[u];
-		if (uni -> Name == this -> Name)
+		if (Uniforms[i] == uniform)
 		{
-			uni -> Multiform = this;
-			Uniforms.Insert(uni);
+			Uniforms[i] = nullptr;
 		}
 	}
-}*/
+}
+
+
+
 void Multiform::Base::FindUniforms(Uniform::Layout & layout)
 {
-	layout.Find(*this);
+	Uniform::Base * uniform = layout.Find(Name);
+	if (uniform != nullptr)
+	{
+		Uniforms.Insert(uniform);
+	}
+	else
+	{
+		//uniform = new
+		//uniform -> IsDynamic = true; // should be done in new
+		//Uniforms.Insert(uniform);
+	}
 }
 void Multiform::Base::FindUniforms(Uniform::Layout * layout)
 {
@@ -36,20 +49,17 @@ void Multiform::Base::FindUniforms(Uniform::Layout * layout)
 		FindUniforms(*layout);
 	}
 }
-void Multiform::Base::FindUniforms(Container::Array<Uniform::Layout*> & layouts)
-{
-	for (unsigned int i = 0; i < layouts.Length(); i++)
-	{
-		FindUniforms(layouts[i]);
-	}
-}
 
 
 
-void Multiform::Base::PutUniformThis()
+void Multiform::Base::DataChanged()
 {
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniforms[i] -> Multiform = this;
+		Uniform::Base * uniform = Uniforms[i];
+		if (uniform != nullptr)
+		{
+			uniform -> Multiform = this;
+		}
 	}
 }

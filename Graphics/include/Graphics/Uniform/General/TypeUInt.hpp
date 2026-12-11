@@ -1,23 +1,23 @@
-#ifndef  UNIFORM_UINT_N_TYPE_HPP
-# define UNIFORM_UINT_N_TYPE_HPP
+#ifndef  UNIFORM_TYPE_UINT_N_HPP
+# define UNIFORM_TYPE_UINT_N_HPP
 
-# include "Graphics/Uniform/General/UIntNBase.hpp"
+# include "Graphics/Uniform/General/BaseUInt.hpp"
 
 namespace Uniform
 {
 template<unsigned int Size0, unsigned int Size1> void UIntNFunc(unsigned int Index, unsigned int Count, const unsigned int * val);
 
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType>
-class UIntNType : public Uniform::UIntNBase
+class TypeUInt : public Uniform::BaseUInt
 {
 	public:
-	~UIntNType()
+	~TypeUInt()
 	{ }
-	UIntNType(std::string name, bool is_dynamic = false)
-		: UIntNBase(name, is_dynamic)
+	TypeUInt(std::string name, bool is_dynamic = false)
+		: BaseUInt(name, is_dynamic)
 	{ }
-	UIntNType(Uniform::Layout & layout, std::string name, bool is_dynamic = false)
-		: UIntNBase(layout, name, is_dynamic)
+	TypeUInt(Uniform::Layout & layout, std::string name, bool is_dynamic = false)
+		: BaseUInt(layout, name, is_dynamic)
 	{ }
 
 	protected:

@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/General/UIntNType.hpp"
+#include "Graphics/Uniform/General/TypeUInt.hpp"
 #include "OpenGL.hpp"
 
 

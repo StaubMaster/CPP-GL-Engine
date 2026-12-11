@@ -87,7 +87,7 @@ void Shader::Base::Delete()
 
 	if (Layout != nullptr)
 	{
-		Layout -> Find();
+		Layout -> Locate();
 	}
 }
 void Shader::Base::Create()
@@ -130,7 +130,7 @@ void Shader::Base::Create()
 
 	if (Layout != nullptr)
 	{
-		Layout -> Find();
+		Layout -> Locate();
 	}
 
 	LogLine("[Create]");

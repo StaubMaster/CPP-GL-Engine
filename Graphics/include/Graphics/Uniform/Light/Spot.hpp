@@ -1,7 +1,7 @@
 #ifndef  UNIFORM_LIGHT_SPOT_HPP
 # define UNIFORM_LIGHT_SPOT_HPP
 
-# include "Graphics/Uniform/General/TypeBase.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/Light/Base.hpp"
 # include "Graphics/Uniform/TypeDefs/VectorF3.hpp"
 # include "Graphics/Uniform/RangeF.hpp"
@@ -10,7 +10,7 @@ struct LightSpot;
 
 namespace Uniform
 {
-class LightSpot : public Uniform::TypeBase<::LightSpot>
+class LightSpot : public Uniform::Type<::LightSpot>
 {
 	private:
 	Uniform::LightBase	Base;

@@ -4,12 +4,12 @@
 
 
 Uniform::LightBase::LightBase(std::string name, bool is_dynamic)
-	: TypeBase(name, is_dynamic)
+	: Type(name, is_dynamic)
 	, Intensity(Name + ".Intensity")
 	, Color(Name + ".Color")
 { }
 Uniform::LightBase::LightBase(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: TypeBase(layout, name, is_dynamic)
+	: Type(layout, name, is_dynamic)
 	, Intensity(layout, Name + ".Intensity")
 	, Color(layout, Name + ".Color")
 { }
@@ -18,6 +18,6 @@ Uniform::LightBase::LightBase(Uniform::Layout & layout, std::string name, bool i
 
 void Uniform::LightBase::Put(const ::LightBase & obj)
 {
-	Intensity.Put(obj.Intensity);
-	Color.Put(obj.Color);
+	Intensity.PutData(obj.Intensity);
+	Color.PutData(obj.Color);
 }

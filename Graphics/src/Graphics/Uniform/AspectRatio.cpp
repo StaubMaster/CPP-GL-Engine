@@ -4,11 +4,11 @@
 
 
 Uniform::AspectRatio::AspectRatio(std::string name, bool is_dynamic)
-	: TypeBase(name, is_dynamic)
+	: Type(name, is_dynamic)
 	, Value(name)
 { }
 Uniform::AspectRatio::AspectRatio(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: TypeBase(layout, name, is_dynamic)
+	: Type(layout, name, is_dynamic)
 	, Value(layout, name)
 { }
 
@@ -16,5 +16,5 @@ Uniform::AspectRatio::AspectRatio(Uniform::Layout & layout, std::string name, bo
 
 void Uniform::AspectRatio::Put(const ::AspectRatio & obj)
 {
-	Value.Put(obj.Value);
+	Value.PutData(obj.Value);
 }

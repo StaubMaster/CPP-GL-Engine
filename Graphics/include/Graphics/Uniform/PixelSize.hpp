@@ -1,14 +1,14 @@
 #ifndef  UNIFORM_PIXEL_SIZE_HPP
 # define UNIFORM_PIXEL_SIZE_HPP
 
-# include "Graphics/Uniform/General/TypeBase.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/TypeDefs/VectorF2.hpp"
 
 struct PixelSize;
 
 namespace Uniform
 {
-class PixelSize : public Uniform::TypeBase<::PixelSize>
+class PixelSize : public Uniform::Type<::PixelSize>
 {
 	private:
 	Uniform::VectorF2	Full;

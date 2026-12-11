@@ -4,12 +4,12 @@
 
 
 Uniform::PixelSize::PixelSize(std::string name, bool is_dynamic)
-	: TypeBase(name, is_dynamic)
+	: Type(name, is_dynamic)
 	, Full(Name + ".Full")
 	, Half(Name + ".Half")
 { }
 Uniform::PixelSize::PixelSize(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: TypeBase(layout, name, is_dynamic)
+	: Type(layout, name, is_dynamic)
 	, Full(layout, Name + ".Full")
 	, Half(layout, Name + ".Half")
 { }
@@ -18,6 +18,6 @@ Uniform::PixelSize::PixelSize(Uniform::Layout & layout, std::string name, bool i
 
 void Uniform::PixelSize::Put(const ::PixelSize & obj)
 {
-	Full.Put(obj.Full);
-	Half.Put(obj.Half);
+	Full.PutData(obj.Full);
+	Half.PutData(obj.Half);
 }

@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/General/FloatNType.hpp"
+#include "Graphics/Uniform/General/TypeFloat.hpp"
 #include "OpenGL.hpp"
 
 

@@ -10,12 +10,12 @@ struct ShaderBlockBinding
 	::Shader::Base &		Shader;
 	GL::BlockBinding		Binding;
 
-	~ShaderBlockBinding();
+	~ShaderBlockBinding() = default;
 	ShaderBlockBinding() = delete;
 
 	ShaderBlockBinding(::Shader::Base & shader, GL::BlockBinding binding);
 
-	void	Bind(GL::BlockIndex index);
+	void	Bind(GL::BlockIndex index) const;
 };
 
 #endif

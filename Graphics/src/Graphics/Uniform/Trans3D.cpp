@@ -5,12 +5,12 @@
 
 
 Uniform::Trans3D::Trans3D(std::string name, bool is_dynamic)
-	: TypeBase(name, is_dynamic)
+	: Type(name, is_dynamic)
 	, Pos(Name + ".Pos")
 	, Rot(Name + ".Rot")
 { }
 Uniform::Trans3D::Trans3D(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: TypeBase(layout, name, is_dynamic)
+	: Type(layout, name, is_dynamic)
 	, Pos(layout, Name + ".Pos")
 	, Rot(layout, Name + ".Rot")
 { }
@@ -19,6 +19,6 @@ Uniform::Trans3D::Trans3D(Uniform::Layout & layout, std::string name, bool is_dy
 
 void Uniform::Trans3D::Put(const ::Trans3D & obj)
 {
-	Pos.Put(obj.Position);
-	Rot.Put(~::Matrix3x3::Rotation(obj.Rotation));
+	Pos.PutData(obj.Position);
+	Rot.PutData(~::Matrix3x3::Rotation(obj.Rotation));
 }

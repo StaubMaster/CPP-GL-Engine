@@ -15,10 +15,10 @@ class Base
 {
 	public:
 	std::string							Name;
-	Container::Binary<Uniform::Base*>	Uniforms;
+	Container::Binary<Uniform::Base *>	Uniforms;
 
 	protected:
-	virtual ~Base();
+	virtual ~Base() = default;
 
 	private:
 	Base() = delete;
@@ -27,22 +27,22 @@ class Base
 
 	protected:
 	Base(std::string name);
-	Base(Layout & layout, std::string name);
+	//Base(Layout & layout, std::string name);
 
 	public:
 	void	Clear();
+	void	ClearUniform(Uniform::Base * uniform);
 
 	public:
 	void	FindUniforms(Uniform::Layout & layout);
 	void	FindUniforms(Uniform::Layout * layout);
-	void	FindUniforms(Container::Array<Uniform::Layout*> & layouts);
 
 	public:
 	virtual void	PutData(Uniform::Base & uniform) = 0;
 	virtual void	PutData(Uniform::Base & uniform, Shader::Base & shader) = 0;
 
 	public:
-	void	PutUniformThis();
+	void	DataChanged();
 };
 };
 

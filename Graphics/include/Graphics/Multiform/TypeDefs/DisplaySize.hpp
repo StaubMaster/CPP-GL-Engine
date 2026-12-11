@@ -1,12 +1,12 @@
 #ifndef  MULTIFORM_DISPLAY_SIZE_HPP
 # define MULTIFORM_DISPLAY_SIZE_HPP
 
-# include "Graphics/Multiform/General/GBase.hpp"
+# include "Graphics/Multiform/General/Type.hpp"
 # include "Display/DisplaySize.hpp"
 
 namespace Multiform
 {
-typedef GBase<::DisplaySize> DisplaySize;
+typedef Type<::DisplaySize> DisplaySize;
 };
 
 #endif

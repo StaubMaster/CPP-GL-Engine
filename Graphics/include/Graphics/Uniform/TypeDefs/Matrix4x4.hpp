@@ -1,13 +1,13 @@
 #ifndef  UNIFORM_MATRIX_4_4_HPP
 # define UNIFORM_MATRIX_4_4_HPP
 
-# include "Graphics/Uniform/General/FloatNType.hpp"
+# include "Graphics/Uniform/General/TypeFloat.hpp"
 
 struct Matrix4x4;
 
 namespace Uniform
 {
-typedef FloatNType<4, 4, 1, ::Matrix4x4> Matrix4x4;
+typedef TypeFloat<4, 4, 1, ::Matrix4x4> Matrix4x4;
 };
 
 #endif

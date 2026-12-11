@@ -4,13 +4,6 @@
 
 
 
-Multiform::Layout::~Layout()
-{ }
-Multiform::Layout::Layout()
-{ }
-
-
-
 void Multiform::Layout::Find(Uniform::Layout & layout)
 {
 	for (unsigned int i = 0; i < Multiforms.Count(); i++)
@@ -20,15 +13,16 @@ void Multiform::Layout::Find(Uniform::Layout & layout)
 }
 void Multiform::Layout::Find(Uniform::Layout * layout)
 {
-	for (unsigned int i = 0; i < Multiforms.Count(); i++)
+	if (layout != nullptr)
 	{
-		Multiforms[i] -> FindUniforms(layout);
+		Find(*layout);
 	}
 }
-void Multiform::Layout::Find(Container::Array<Uniform::Layout*> & layouts)
+
+void Multiform::Layout::Find(Container::Array<Uniform::Layout *> & layouts)
 {
-	for (unsigned int i = 0; i < Multiforms.Count(); i++)
+	for (unsigned int i = 0; i < layouts.Length(); i++)
 	{
-		Multiforms[i] -> FindUniforms(layouts);
+		Find(layouts[i]);
 	}
 }

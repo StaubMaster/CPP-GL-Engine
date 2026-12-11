@@ -18,10 +18,8 @@ class Base
 	Multiform::Base *	Multiform = nullptr;
 	bool				IsDynamic = false; // delete with Layout
 
-	protected: public:
+	public:
 	virtual ~Base();
-
-	private:
 	Base() = delete;
 	Base(const Base & other) = delete;
 	Base & operator=(const Base & other) = delete;
@@ -31,10 +29,7 @@ class Base
 	Base(Layout & layout, std::string name, bool is_dynamic);
 
 	public:
-	virtual void	Find(Shader::Base & shader) = 0;
-
-	public:
-	virtual void	PutVoid(const void * val) = 0;
+	virtual void	Locate(Shader::Base & shader) = 0;
 
 	public:
 	void	UpdateData();

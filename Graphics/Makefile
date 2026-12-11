@@ -23,10 +23,10 @@ FILES += \
 
 FILES += \
 	Uniform/General/Base.cpp \
-	Uniform/General/FloatNBase.cpp \
-	Uniform/General/FloatNType.cpp \
-	Uniform/General/UIntNBase.cpp \
-	Uniform/General/UIntNType.cpp \
+	Uniform/General/BaseFloat.cpp \
+	Uniform/General/TypeFloat.cpp \
+	Uniform/General/BaseUInt.cpp \
+	Uniform/General/TypeUInt.cpp \
 \
 	Uniform/General/Layout.cpp \
 	Uniform/General/Buffer.cpp \

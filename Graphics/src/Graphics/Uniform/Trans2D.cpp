@@ -5,12 +5,12 @@
 
 
 Uniform::Trans2D::Trans2D(std::string name, bool is_dynamic)
-	: TypeBase(name, is_dynamic)
+	: Type(name, is_dynamic)
 	, Pos(Name + ".Pos")
 	, Rot(Name + ".Rot")
 { }
 Uniform::Trans2D::Trans2D(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: TypeBase(layout, name, is_dynamic)
+	: Type(layout, name, is_dynamic)
 	, Pos(layout, Name + ".Pos")
 	, Rot(layout, Name + ".Rot")
 { }
@@ -19,6 +19,6 @@ Uniform::Trans2D::Trans2D(Uniform::Layout & layout, std::string name, bool is_dy
 
 void Uniform::Trans2D::Put(const ::Trans2D & obj)
 {
-	Pos.Put(obj.Pos);
-	Rot.Put(::Matrix2x2::Rotation(obj.Rot));
+	Pos.PutData(obj.Pos);
+	Rot.PutData(::Matrix2x2::Rotation(obj.Rot));
 }

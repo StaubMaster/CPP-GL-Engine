@@ -1,39 +1,35 @@
-#ifndef  UNIFORM_FLOAT_N_TYPE_HPP
-# define UNIFORM_FLOAT_N_TYPE_HPP
+#ifndef  UNIFORM_TYPE_FLOAT_N_HPP
+# define UNIFORM_TYPE_FLOAT_N_HPP
 
-# include "Graphics/Uniform/General/FloatNBase.hpp"
+# include "Graphics/Uniform/General/BaseFloat.hpp"
 
 namespace Uniform
 {
 template<unsigned int Size0, unsigned int Size1> void FloatNFunc(unsigned int Index, unsigned int Count, const float * val);
 
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType>
-class FloatNType : public Uniform::FloatNBase
+class TypeFloat : public Uniform::BaseFloat
 {
 	public:
-	~FloatNType()
+	~TypeFloat() = default;
+
+	TypeFloat(std::string name, bool is_dynamic = false)
+		: BaseFloat(name, is_dynamic)
 	{ }
-	FloatNType(std::string name, bool is_dynamic = false)
-		: FloatNBase(name, is_dynamic)
-	{ }
-	FloatNType(Uniform::Layout & layout, std::string name, bool is_dynamic = false)
-		: FloatNBase(layout, name, is_dynamic)
+	TypeFloat(Uniform::Layout & layout, std::string name, bool is_dynamic = false)
+		: BaseFloat(layout, name, is_dynamic)
 	{ }
 
 	protected:
-	void	PutData(const float * val) override
+	void	Put(const float & data) override
 	{
-		FloatNFunc<Size0, Size1>(Index, Count, val);
+		FloatNFunc<Size0, Size1>(Index, Count, &data);
 	}
 
 	public:
-	void	Put(const ValueType & obj)
+	void	PutData(const ValueType & data)
 	{
-		PutVoid(&obj);
-	}
-	void	Put(const ValueType * obj)
-	{
-		PutVoid(obj);
+		Put(*((const float *)&data));
 	}
 };
 

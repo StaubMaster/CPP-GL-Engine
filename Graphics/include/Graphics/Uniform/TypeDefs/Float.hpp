@@ -1,11 +1,11 @@
 #ifndef  UNIFORM_FLOAT_HPP
 # define UNIFORM_FLOAT_HPP
 
-# include "Graphics/Uniform/General/FloatNType.hpp"
+# include "Graphics/Uniform/General/TypeFloat.hpp"
 
 namespace Uniform
 {
-typedef FloatNType<1, 1, 1, float> Float;
+typedef TypeFloat<1, 1, 1, float> Float;
 };
 
 #endif

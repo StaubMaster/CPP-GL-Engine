@@ -50,11 +50,11 @@ Currently
 		Multiform;
 		Base() { Shader.Uniforms.Insert(this); }
 	}
-	GBase : Base<Type>
+	Type : Base<Type>
 	{
 		void PutData(Type val) = 0;
 	}
-	FloatN : GBase<const float *>
+	FloatN : Type<const float *>
 	{
 		void PutData(const float * val) = 0;
 		void PutVoid(const void * val) { PutData(val); }
@@ -63,7 +63,7 @@ Currently
 	{
 		void PutData(const float * val) { glUniform(val); }
 	}
-	VectorF3 : GBase<VectorF3>
+	VectorF3 : Type<VectorF3>
 	{
 		Float3 Location;
 		void PutData(Point val) { Location.PutVoid(&val); }
@@ -98,10 +98,10 @@ Bad Idea
 
 currently:
 all Uniform::Base are stored in the Shader
-VectorF3 is GBase<>, which gets put in the Shader
+VectorF3 is Type<>, which gets put in the Shader
 bul also stores Float3, which gets put in the Shader
 
-I need GBase for the generic PutData() Function
+I need Type for the generic PutData() Function
 I need Float3 for the glUniform() Function
 
 double inheritance would also cause this
@@ -158,7 +158,7 @@ Base
 {
 	Name;
 }
-GBase : Base
+Type : Base
 {
 	Uniforms;	put in Base
 	Data;		actual Data

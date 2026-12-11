@@ -11,22 +11,21 @@ class Base;
 class Layout
 {
 	public:
-	void	LogInfo() const;
-
-	public:
 	Container::Binary<::Multiform::Base *>	Multiforms;
 
 	public:
-	virtual ~Layout();
-	Layout();
-
+	virtual ~Layout() = default;
+	Layout() = default;
 	Layout(const Layout & other) = delete;
 	Layout & operator=(const Layout & other) = delete;
 
 	public:
 	void	Find(Uniform::Layout & layout);
 	void	Find(Uniform::Layout * layout);
-	void	Find(Container::Array<Uniform::Layout*> & layouts);
+	void	Find(Container::Array<Uniform::Layout *> & layouts);
+
+	public:
+	void	LogInfo() const;
 };
 };
 	

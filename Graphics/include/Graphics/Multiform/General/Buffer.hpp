@@ -13,7 +13,9 @@ class Buffer : public Base
 	GL::BlockBinding	Binding = 0;
 
 	public:
-	~Buffer();
+	~Buffer() = default;
+	Buffer() = delete;
+
 	Buffer(std::string name);
 
 	public:

@@ -2,14 +2,14 @@
 # define UNIFORMS_INCLUDE_HPP
 
 # include "Graphics/Uniform/General/Base.hpp"
-# include "Graphics/Uniform/General/TypeBase.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/General/GArray.hpp"
 
-# include "Graphics/Uniform/General/FloatNBase.hpp"
-# include "Graphics/Uniform/General/FloatNType.hpp"
+# include "Graphics/Uniform/General/BaseFloat.hpp"
+# include "Graphics/Uniform/General/TypeFloat.hpp"
 
-# include "Graphics/Uniform/General/UIntNBase.hpp"
-# include "Graphics/Uniform/General/UIntNType.hpp"
+# include "Graphics/Uniform/General/BaseUInt.hpp"
+# include "Graphics/Uniform/General/TypeUInt.hpp"
 
 # include "Graphics/Uniform/TypeDefs/Float.hpp"
 # include "Graphics/Uniform/TypeDefs/UInt.hpp"

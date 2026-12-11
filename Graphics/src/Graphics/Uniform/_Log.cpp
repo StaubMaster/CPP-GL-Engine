@@ -3,8 +3,8 @@
 #include <sstream>
 
 #include "Graphics/Uniform/General/Base.hpp"
-#include "Graphics/Uniform/General/FloatNBase.hpp"
-#include "Graphics/Uniform/General/UIntNBase.hpp"
+#include "Graphics/Uniform/General/BaseFloat.hpp"
+#include "Graphics/Uniform/General/BaseUInt.hpp"
 #include "Graphics/Uniform/General/Buffer.hpp"
 #include "Graphics/Uniform/General/Layout.hpp"
 
@@ -25,7 +25,7 @@ void Uniform::Base::LogInfo(bool self) const
 	}
 }
 
-void Uniform::FloatNBase::LogInfo(bool self) const
+void Uniform::BaseFloat::LogInfo(bool self) const
 {
 	if (self)
 	{
@@ -50,7 +50,7 @@ void Uniform::FloatNBase::LogInfo(bool self) const
 	}
 }
 
-void Uniform::UIntNBase::LogInfo(bool self) const
+void Uniform::BaseUInt::LogInfo(bool self) const
 {
 	if (self)
 	{

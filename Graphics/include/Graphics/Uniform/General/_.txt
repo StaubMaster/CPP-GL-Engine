@@ -1,0 +1,16 @@
+
+Base
+{
+	Name
+	...
+}
+
+
+
+FloatType<Size0, Size1, Count, TypeData>
+{
+	
+	Put(Data)
+}
+
+typedef FloatType<3, 1, 1, ::VectorF3> VectorF3

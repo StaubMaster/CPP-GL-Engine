@@ -1,7 +1,7 @@
 #ifndef  UNIFORM_TRANS_2D_HPP
 # define UNIFORM_TRANS_2D_HPP
 
-# include "Graphics/Uniform/General/TypeBase.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/TypeDefs/VectorF2.hpp"
 # include "Graphics/Uniform/TypeDefs/Matrix2x2.hpp"
 
@@ -9,7 +9,7 @@ struct Trans2D;
 
 namespace Uniform
 {
-class Trans2D : public Uniform::TypeBase<::Trans2D>
+class Trans2D : public Uniform::Type<::Trans2D>
 {
 	private:
 	Uniform::VectorF2	Pos;

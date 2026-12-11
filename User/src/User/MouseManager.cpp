@@ -41,13 +41,13 @@ bool MouseManager::CursorModeIsLocked() const
 }
 void MouseManager::CursorModeLock()
 {
-	glfwSetInputMode(window.glfw_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
-	glfwSetCursorPos(window.glfw_window, 0, 0);
+	//glfwSetInputMode(window.glfw_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+	//glfwSetCursorPos(window.glfw_window, 0, 0);
 }
 void MouseManager::CursorModeFree()
 {
-	glfwSetCursorPos(window.glfw_window, 0, 0);
-	glfwSetInputMode(window.glfw_window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
+	//glfwSetCursorPos(window.glfw_window, 0, 0);
+	//glfwSetInputMode(window.glfw_window, GLFW_CURSOR, GLFW_CURSOR_NORMAL);
 }
 void MouseManager::CursorModeToggle()
 {
