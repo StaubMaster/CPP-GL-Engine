@@ -16,8 +16,13 @@ Uniform::LightBase::LightBase(Uniform::Layout & layout, std::string name, bool i
 
 
 
-void Uniform::LightBase::Put(const ::LightBase & obj)
+void Uniform::LightBase::Assign(const ::LightBase & obj)
 {
-	Intensity.PutData(obj.Intensity);
-	Color.PutData(obj.Color);
+	Intensity.Assign(obj.Intensity);
+	Color.Assign(obj.Color);
+}
+void Uniform::LightBase::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Intensity.NestedCount(total, valid);
+	Color.NestedCount(total, valid);
 }

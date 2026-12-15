@@ -12,7 +12,7 @@ namespace Uniform
 class Buffer : public Type<ShaderBlockBinding>
 {
 	public:
-	GL::BlockIndex	Index;
+	GL::BlockIndex	Index = 0xFFFFFFFF;
 
 	public:
 	Buffer(std::string name, bool is_dynamic = false);
@@ -22,10 +22,12 @@ class Buffer : public Type<ShaderBlockBinding>
 	void	Locate(Shader::Base & shader) override;
 
 	public:
-	void	Put(const ShaderBlockBinding & data) override;
+	void	Assign(const ShaderBlockBinding & data) override;
 
 	public:
-	void	LogInfo(bool self = true) const override;
+	//void	LogInfo() const override;
+	void	LogLine() const override;
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

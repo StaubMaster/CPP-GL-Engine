@@ -16,8 +16,13 @@ Uniform::LInter::LInter(Uniform::Layout & layout, std::string name, bool is_dyna
 
 
 
-void Uniform::LInter::Put(const ::LInter & obj)
+void Uniform::LInter::Assign(const ::LInter & obj)
 {
-	T0.Put(obj.GetT0());
-	T1.Put(obj.GetT1());
+	T0.Assign(obj.GetT0());
+	T1.Assign(obj.GetT1());
+}
+void Uniform::LInter::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	T0.NestedCount(total, valid);
+	T1.NestedCount(total, valid);
 }

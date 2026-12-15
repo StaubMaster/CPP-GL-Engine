@@ -3,35 +3,31 @@
 #include <sstream>
 
 #include "Graphics/Uniform/General/Base.hpp"
-#include "Graphics/Uniform/General/BaseFloat.hpp"
-#include "Graphics/Uniform/General/BaseUInt.hpp"
+#include "Graphics/Uniform/General/FloatLocationBase.hpp"
+#include "Graphics/Uniform/General/UIntLocationBase.hpp"
 #include "Graphics/Uniform/General/Buffer.hpp"
 #include "Graphics/Uniform/General/Layout.hpp"
 
 
 
-void Uniform::Base::LogInfo(bool self) const
+void Uniform::Base::LogLine() const
 {
-	if (self)
-	{
-		Debug::Log << Debug::Tabs << "Uniform Info\n";
-		Debug::Log << Debug::TabInc;
-	}
-	Debug::Log << Debug::Tabs << '"' << (Name) << '"' << '\n';
-	if (self)
-	{
-		Debug::Log << Debug::TabDec;
-		Debug::Log << Debug::Done;
-	}
+	//Debug::Log << Debug::Tabs << '"' << (Name) << '"' << '\n';
+	Debug::Log << Debug::Tabs << '"' << (Name) << '"';
+	Debug::Log << ':';
+	unsigned int value = 0;
+	unsigned int total = 0;
+	NestedCount(total, value);
+	Debug::Log << '(';
+	Debug::Log << value;
+	Debug::Log << '/';
+	Debug::Log << total;
+	Debug::Log << ')';
+	Debug::Log << '\n';
 }
 
-void Uniform::BaseFloat::LogInfo(bool self) const
+void Uniform::FloatLocationBase::LogLine() const
 {
-	if (self)
-	{
-		Debug::Log << Debug::Tabs << "Uniform Location Info\n";
-		Debug::Log << Debug::TabInc;
-	}
 	Debug::Log << Debug::Tabs << '"' << (Name) << '"';
 	Debug::Log << ':';
 	if (Index == -1)
@@ -43,20 +39,10 @@ void Uniform::BaseFloat::LogInfo(bool self) const
 		Debug::Log << Index;
 	}
 	Debug::Log << '\n';
-	if (self)
-	{
-		Debug::Log << Debug::TabDec;
-		Debug::Log << Debug::Done;
-	}
 }
 
-void Uniform::BaseUInt::LogInfo(bool self) const
+void Uniform::UIntLocationBase::LogLine() const
 {
-	if (self)
-	{
-		Debug::Log << Debug::Tabs << "Uniform Location Info\n";
-		Debug::Log << Debug::TabInc;
-	}
 	Debug::Log << Debug::Tabs << '"' << (Name) << '"';
 	Debug::Log << ':';
 	if (Index == -1)
@@ -68,20 +54,10 @@ void Uniform::BaseUInt::LogInfo(bool self) const
 		Debug::Log << Index;
 	}
 	Debug::Log << '\n';
-	if (self)
-	{
-		Debug::Log << Debug::TabDec;
-		Debug::Log << Debug::Done;
-	}
 }
 
-void Uniform::Buffer::LogInfo(bool self) const
+void Uniform::Buffer::LogLine() const
 {
-	if (self)
-	{
-		Debug::Log << Debug::Tabs << "Uniform Index Info\n";
-		Debug::Log << Debug::TabInc;
-	}
 	Debug::Log << Debug::Tabs << '"' << (Name) << '"';
 	Debug::Log << ':';
 	if (Index == GL_INVALID_INDEX)
@@ -93,11 +69,6 @@ void Uniform::Buffer::LogInfo(bool self) const
 		Debug::Log << Index;
 	}
 	Debug::Log << '\n';
-	if (self)
-	{
-		Debug::Log << Debug::TabDec;
-		Debug::Log << Debug::Done;
-	}
 }
 
 void Uniform::Layout::LogInfo() const
@@ -110,7 +81,7 @@ void Uniform::Layout::LogInfo() const
 	Debug::Log << Debug::TabInc;
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniforms[i] -> LogInfo(false);
+		Uniforms[i] -> LogLine();
 	}
 	Debug::Log << Debug::TabDec;
 	Debug::Log << Debug::Tabs << "]\n";

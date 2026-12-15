@@ -20,7 +20,10 @@ class LightPoint : public Uniform::Type<::LightPoint>
 	LightPoint(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void Put(const ::LightPoint & obj) override;
+	void	Assign(const ::LightPoint & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

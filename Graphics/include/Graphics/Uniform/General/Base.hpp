@@ -36,7 +36,9 @@ class Base
 	void	UpdateData(Shader::Base & shader);
 
 	public:
-	virtual void LogInfo(bool self = true) const;
+	//virtual void	LogInfo() const;
+	virtual void	LogLine() const;
+	virtual void	NestedCount(unsigned int & total, unsigned int & valid) const = 0;
 };
 };
 

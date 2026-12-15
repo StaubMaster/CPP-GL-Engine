@@ -28,14 +28,14 @@ class Type : public Base
 	}
 
 	public:
-	void			Put(const TypeData * data)
+	void	Assign(const TypeData * data)
 	{
 		if (data != nullptr)
 		{
-			Put(*data);
+			Assign(*data);
 		}
 	}
-	virtual void	Put(const TypeData & data) = 0;
+	virtual void	Assign(const TypeData & data) = 0;
 };
 };
 

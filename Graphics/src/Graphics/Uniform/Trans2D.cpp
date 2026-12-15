@@ -17,8 +17,13 @@ Uniform::Trans2D::Trans2D(Uniform::Layout & layout, std::string name, bool is_dy
 
 
 
-void Uniform::Trans2D::Put(const ::Trans2D & obj)
+void Uniform::Trans2D::Assign(const ::Trans2D & obj)
 {
-	Pos.PutData(obj.Pos);
-	Rot.PutData(::Matrix2x2::Rotation(obj.Rot));
+	Pos.Assign(obj.Pos);
+	Rot.Assign(::Matrix2x2::Rotation(obj.Rot));
+}
+void Uniform::Trans2D::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Pos.NestedCount(total, valid);
+	Rot.NestedCount(total, valid);
 }

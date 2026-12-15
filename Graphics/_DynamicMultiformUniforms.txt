@@ -15,3 +15,51 @@ then what is the point of having an explicite UniformLayout ?
 
 keep it for Lecacy reasons
 and sometimes you only have 1 Shader
+
+
+
+rework:
+
+Multiform::Base
+{
+	string	Name
+}
+Multiform::FloatBase
+{
+	<Uniform::FloatBase *>[]		Uniforms
+	Assign(const float * data)
+	{
+		for (Uniforms)
+		{
+			Uniforms[i].Data = data;
+		}
+	}
+}
+Multiform::Type
+{
+	DataType	Data;
+	Changed(data)
+	{
+		Data = data;
+		Assign((const float *)&Data);
+	}
+}
+
+Uniform::Base
+{
+	virtual void Put() = 0
+}
+Uniform::FloatBase
+{
+	GL::UniformLocation		Index
+	const flost *			Data
+	Put() override
+	{
+		UnifromFunc(Index, Data)
+	}
+}
+
+Uniform::Layout
+{
+	<Uniform::Base *>	Uniforms
+}

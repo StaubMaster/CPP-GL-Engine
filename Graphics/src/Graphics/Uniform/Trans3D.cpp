@@ -17,8 +17,13 @@ Uniform::Trans3D::Trans3D(Uniform::Layout & layout, std::string name, bool is_dy
 
 
 
-void Uniform::Trans3D::Put(const ::Trans3D & obj)
+void Uniform::Trans3D::Assign(const ::Trans3D & obj)
 {
-	Pos.PutData(obj.Position);
-	Rot.PutData(~::Matrix3x3::Rotation(obj.Rotation));
+	Pos.Assign(obj.Position);
+	Rot.Assign(~::Matrix3x3::Rotation(obj.Rotation));
+}
+void Uniform::Trans3D::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Pos.NestedCount(total, valid);
+	Rot.NestedCount(total, valid);
 }

@@ -20,7 +20,10 @@ class RangeF : public Uniform::Type<::RangeF>
 	RangeF(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void	Put(const ::RangeF & obj) override;
+	void	Assign(const ::RangeF & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

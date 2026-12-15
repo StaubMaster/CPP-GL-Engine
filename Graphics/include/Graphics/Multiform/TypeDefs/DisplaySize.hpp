@@ -2,6 +2,7 @@
 # define MULTIFORM_DISPLAY_SIZE_HPP
 
 # include "Graphics/Multiform/General/Type.hpp"
+//# include "Graphics/Uniform/DisplaySize.hpp"
 # include "Display/DisplaySize.hpp"
 
 namespace Multiform

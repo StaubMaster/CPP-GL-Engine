@@ -16,8 +16,13 @@ Uniform::LightPoint::LightPoint(Uniform::Layout & layout, std::string name, bool
 
 
 
-void Uniform::LightPoint::Put(const ::LightPoint & obj)
+void Uniform::LightPoint::Assign(const ::LightPoint & obj)
 {
-	Base.Put(obj.Base);
-	Pos.PutData(obj.Pos);
+	Base.Assign(obj.Base);
+	Pos.Assign(obj.Pos);
+}
+void Uniform::LightPoint::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Base.NestedCount(total, valid);
+	Pos.NestedCount(total, valid);
 }

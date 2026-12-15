@@ -22,7 +22,10 @@ class Depth : public Uniform::Type<::Depth>
 	Depth(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void Put(const ::Depth & obj) override;
+	void	Assign(const ::Depth & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

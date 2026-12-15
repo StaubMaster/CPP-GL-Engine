@@ -3,15 +3,19 @@
 
 # include "Generics/Container/Binary.hpp"
 
-namespace Uniform { class Layout; };
+namespace Uniform
+{
+	class Base;
+	class Layout;
+};
 
 namespace Multiform
 {
 class Base;
 class Layout
 {
-	public:
-	Container::Binary<::Multiform::Base *>	Multiforms;
+	private:
+	Container::Binary<::Multiform::Base *>	List;
 
 	public:
 	virtual ~Layout() = default;
@@ -20,9 +24,13 @@ class Layout
 	Layout & operator=(const Layout & other) = delete;
 
 	public:
-	void	Find(Uniform::Layout & layout);
-	void	Find(Uniform::Layout * layout);
-	void	Find(Container::Array<Uniform::Layout *> & layouts);
+	void	Register(Uniform::Layout & layout) const;
+	void	Register(Uniform::Layout * layout) const;
+	void	Register(Container::Array<Uniform::Layout *> & layouts) const;
+
+	public:
+	void	Register(Multiform::Base & item);
+	void	Register(Multiform::Base * item);
 
 	public:
 	void	LogInfo() const;

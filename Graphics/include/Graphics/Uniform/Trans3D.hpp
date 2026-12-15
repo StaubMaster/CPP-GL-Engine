@@ -20,7 +20,10 @@ class Trans3D : public Uniform::Type<::Trans3D>
 	Trans3D(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void	Put(const ::Trans3D & obj) override;
+	void	Assign(const ::Trans3D & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

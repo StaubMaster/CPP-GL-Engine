@@ -1,47 +1,52 @@
-#ifndef  UNIFORM_TYPE_FLOAT_N_HPP
-# define UNIFORM_TYPE_FLOAT_N_HPP
+#ifndef  UNIFORM_TYPE_FLOAT_HPP
+# define UNIFORM_TYPE_FLOAT_HPP
 
-# include "Graphics/Uniform/General/BaseFloat.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/FloatLocationType.hpp"
 
 namespace Uniform
 {
-template<unsigned int Size0, unsigned int Size1> void FloatNFunc(unsigned int Index, unsigned int Count, const float * val);
-
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType>
-class TypeFloat : public Uniform::BaseFloat
+class TypeFloat : public Type<ValueType>
 {
+	private:
+	FloatLocationType<Size0, Size1, Count>	Location;
+
 	public:
 	~TypeFloat() = default;
 
+	public:
 	TypeFloat(std::string name, bool is_dynamic = false)
-		: BaseFloat(name, is_dynamic)
+		: Type<ValueType>(name, is_dynamic)
+		, Location(name)
 	{ }
-	TypeFloat(Uniform::Layout & layout, std::string name, bool is_dynamic = false)
-		: BaseFloat(layout, name, is_dynamic)
+	TypeFloat(Layout & layout, std::string name, bool is_dynamic = false)
+		: Type<ValueType>(layout, name, is_dynamic)
+		, Location(name)
 	{ }
 
-	protected:
-	void	Put(const float & data) override
+	public:
+	void	Locate(Shader::Base & shader) override
 	{
-		FloatNFunc<Size0, Size1>(Index, Count, &data);
+		Location.Locate(shader);
 	}
 
 	public:
-	void	PutData(const ValueType & data)
+	void	Assign(const ValueType & data) override
 	{
-		Put(*((const float *)&data));
+		Location.Assign((const float *)&data);
+	}
+
+	public:
+	void	LogLine() const override
+	{
+		Location.LogLine();
+	}
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override
+	{
+		Location.NestedCount(total, valid);
 	}
 };
-
-template<> void FloatNFunc<1, 1>(unsigned int Index, unsigned int Count, const float * val);
-template<> void FloatNFunc<2, 1>(unsigned int Index, unsigned int Count, const float * val);
-template<> void FloatNFunc<3, 1>(unsigned int Index, unsigned int Count, const float * val);
-template<> void FloatNFunc<4, 1>(unsigned int Index, unsigned int Count, const float * val);
-
-template<> void FloatNFunc<2, 2>(unsigned int Index, unsigned int Count, const float * val);
-template<> void FloatNFunc<3, 3>(unsigned int Index, unsigned int Count, const float * val);
-template<> void FloatNFunc<4, 4>(unsigned int Index, unsigned int Count, const float * val);
-
 };
 
 #endif

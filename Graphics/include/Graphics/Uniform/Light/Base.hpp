@@ -20,7 +20,10 @@ class LightBase : public Uniform::Type<::LightBase>
 	LightBase(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void Put(const ::LightBase & obj) override;
+	void	Assign(const ::LightBase & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

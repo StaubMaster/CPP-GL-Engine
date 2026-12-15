@@ -28,7 +28,7 @@ void Multiform::Base::ClearUniform(Uniform::Base * uniform)
 
 
 
-void Multiform::Base::FindUniforms(Uniform::Layout & layout)
+void Multiform::Base::Register(Uniform::Layout & layout)
 {
 	Uniform::Base * uniform = layout.Find(Name);
 	if (uniform != nullptr)
@@ -42,11 +42,11 @@ void Multiform::Base::FindUniforms(Uniform::Layout & layout)
 		//Uniforms.Insert(uniform);
 	}
 }
-void Multiform::Base::FindUniforms(Uniform::Layout * layout)
+void Multiform::Base::Register(Uniform::Layout * layout)
 {
 	if (layout != nullptr)
 	{
-		FindUniforms(*layout);
+		Register(*layout);
 	}
 }
 

@@ -24,9 +24,15 @@ void Uniform::Buffer::Locate(Shader::Base & shader)
 
 
 
-void Uniform::Buffer::Put(const ShaderBlockBinding & data)
+void Uniform::Buffer::Assign(const ShaderBlockBinding & data)
 {
-	//ShaderBlockBinding * shader_block_binding = (ShaderBlockBinding *)val;
-	//shader_block_binding -> Bind(Index);
 	data.Bind(Index);
+}
+
+
+
+void Uniform::Buffer::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	total++;
+	valid += (Index != 0xFFFFFFFF);
 }

@@ -16,8 +16,13 @@ Uniform::LightDirection::LightDirection(Uniform::Layout & layout, std::string na
 
 
 
-void Uniform::LightDirection::Put(const ::LightDirection & obj)
+void Uniform::LightDirection::Assign(const ::LightDirection & obj)
 {
-	Base.Put(obj.Base);
-	Dir.PutData(obj.Dir);
+	Base.Assign(obj.Base);
+	Dir.Assign(obj.Dir);
+}
+void Uniform::LightDirection::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Base.NestedCount(total, valid);
+	Dir.NestedCount(total, valid);
 }

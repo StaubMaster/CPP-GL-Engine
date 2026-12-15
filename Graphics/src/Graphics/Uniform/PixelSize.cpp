@@ -16,8 +16,13 @@ Uniform::PixelSize::PixelSize(Uniform::Layout & layout, std::string name, bool i
 
 
 
-void Uniform::PixelSize::Put(const ::PixelSize & obj)
+void Uniform::PixelSize::Assign(const ::PixelSize & obj)
 {
-	Full.PutData(obj.Full);
-	Half.PutData(obj.Half);
+	Full.Assign(obj.Full);
+	Half.Assign(obj.Half);
+}
+void Uniform::PixelSize::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Full.NestedCount(total, valid);
+	Half.NestedCount(total, valid);
 }

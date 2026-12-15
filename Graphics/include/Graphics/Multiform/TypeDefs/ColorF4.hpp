@@ -2,6 +2,7 @@
 # define MULTIFORM_COLOR_F4_HPP
 
 # include "Graphics/Multiform/General/Type.hpp"
+//# include "Graphics/Uniform/ColorF4.hpp"
 # include "ValueType/Color/U4.hpp"
 
 namespace Multiform

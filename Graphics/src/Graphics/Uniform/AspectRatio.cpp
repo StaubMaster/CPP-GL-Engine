@@ -14,7 +14,11 @@ Uniform::AspectRatio::AspectRatio(Uniform::Layout & layout, std::string name, bo
 
 
 
-void Uniform::AspectRatio::Put(const ::AspectRatio & obj)
+void Uniform::AspectRatio::Assign(const ::AspectRatio & obj)
 {
-	Value.PutData(obj.Value);
+	Value.Assign(obj.Value);
+}
+void Uniform::AspectRatio::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Value.NestedCount(total, valid);
 }

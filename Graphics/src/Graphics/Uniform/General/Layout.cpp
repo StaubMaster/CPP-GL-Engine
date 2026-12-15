@@ -10,33 +10,6 @@
 
 void Uniform::Layout::mDelete()
 {
-	/*unsigned int idx = 0xFFFFFFFF;
-	unsigned int temp = 0xFFFFFFFF;
-	for (unsigned int i = idx + 1; i < Uniforms.Count(); i++)
-	{
-		if (Uniforms[i] -> IsDynamic)
-		{
-			temp = i;
-			break;
-		}
-	}
-	idx = temp;
-	// make this a do while loop
-	while (idx != 0xFFFFFFFF)
-	{
-		temp = 0xFFFFFFFF;
-		for (unsigned int i = idx + 1; i < Uniforms.Count(); i++)
-		{
-			if (Uniforms[i] -> IsDynamic)
-			{
-				temp = i;
-				break;
-			}
-		}
-		delete Uniforms[idx];
-		idx = temp;
-	}*/
-
 	unsigned int idx = 0xFFFFFFFF;
 	do
 	{
@@ -141,17 +114,26 @@ void Uniform::Layout::UpdateData()
 {
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniforms[i] -> UpdateData();
+		Uniform::Base * uniform = Uniforms[i];
+		if (uniform != nullptr)
+		{
+			uniform -> UpdateData();
+		}
 	}
 	if (Shader != nullptr)
 	{
 		for (unsigned int i = 0; i < Uniforms.Count(); i++)
 		{
-			Uniforms[i] -> UpdateData(*Shader);
+			Uniform::Base * uniform = Uniforms[i];
+			if (uniform != nullptr)
+			{
+				uniform -> UpdateData(*Shader);
+			}
 		}
 	}
 }
 
+// why is this in Layout ?
 void Uniform::Layout::BindBlock(Buffer & uniform, GL::BlockBinding binding)
 {
 	if (Shader != nullptr)

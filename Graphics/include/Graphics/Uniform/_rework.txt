@@ -1,0 +1,22 @@
+
+Uniform::Base
+
+Uniform::Type<> : Uniform::Base
+  
+Uniform::FloatBase : Uniform::Base
+Uniform::FloatType<Size0, Size1, Count> : Uniform::FloatBase
+Uniform::FloatTemp<Size0, Size1, Count, Type> : Uniform::FloatType<Size0, Size1, Count>
+
+Uniform::Vector typedef Uniform::TempFloat<3, 1, 1, ::Vector>
+
+
+
+Uniform::FloatType does not need to know about Type
+Uniform::Type<> does not need to know about the Numbers
+how to inherit ?
+just do Diamond inheritance ? these should be no conflict
+Uniform::Type<> defines an abstract function for Put(Data &)
+Uniform::FloatType defines a funciton for Put(float *)
+name in Uniform::FloatType can be changed to not conflict
+
+

@@ -28,13 +28,13 @@ void Uniform::Base::UpdateData()
 {
 	if (Multiform != nullptr)
 	{
-		Multiform -> PutData(*this);
+		Multiform -> Assign(*this);
 	}
 }
 void Uniform::Base::UpdateData(Shader::Base & shader)
 {
 	if (Multiform != nullptr)
 	{
-		Multiform -> PutData(*this, shader);
+		Multiform -> Assign(*this, shader);
 	}
 }

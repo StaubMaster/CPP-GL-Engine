@@ -20,7 +20,10 @@ class Trans2D : public Uniform::Type<::Trans2D>
 	Trans2D(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void	Put(const ::Trans2D & obj) override;
+	void	Assign(const ::Trans2D & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

@@ -34,15 +34,18 @@ class Base
 	void	ClearUniform(Uniform::Base * uniform);
 
 	public:
-	void	FindUniforms(Uniform::Layout & layout);
-	void	FindUniforms(Uniform::Layout * layout);
+	void	Register(Uniform::Layout & layout);
+	void	Register(Uniform::Layout * layout);
 
 	public:
-	virtual void	PutData(Uniform::Base & uniform) = 0;
-	virtual void	PutData(Uniform::Base & uniform, Shader::Base & shader) = 0;
+	virtual void	Assign(Uniform::Base & uniform) = 0;
+	virtual void	Assign(Uniform::Base & uniform, Shader::Base & shader) = 0;
 
 	public:
 	void	DataChanged();
+
+	public:
+	void	LogInfo() const;
 };
 };
 

@@ -18,9 +18,16 @@ Uniform::Depth::Depth(Uniform::Layout & layout, std::string name, bool is_dynami
 
 
 
-void Uniform::Depth::Put(const ::Depth & obj)
+void Uniform::Depth::Assign(const ::Depth & obj)
 {
-	Factors.PutData(obj.Factors);
-	Range.Put(obj.Range);
-	Color.PutData(obj.Color);
+	Factors.Assign(obj.Factors);
+	Range.Assign(obj.Range);
+	Color.Assign(obj.Color);
 }
+void Uniform::Depth::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Factors.NestedCount(total, valid);
+	Range.NestedCount(total, valid);
+	Color.NestedCount(total, valid);
+}
+

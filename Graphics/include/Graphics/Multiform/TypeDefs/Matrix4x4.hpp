@@ -2,6 +2,7 @@
 # define MULTIFORM_MATRIX_4_4_HPP
 
 # include "Graphics/Multiform/General/Type.hpp"
+//# include "Graphics/Uniform/Matrix4x4.hpp"
 # include "ValueType/Matrix/4x4.hpp"
 
 namespace Multiform

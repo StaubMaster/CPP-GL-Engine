@@ -20,7 +20,10 @@ class LightDirection : public Uniform::Type<::LightDirection>
 	LightDirection(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void Put(const ::LightDirection & obj) override;
+	void	Assign(const ::LightDirection & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

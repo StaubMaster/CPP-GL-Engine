@@ -20,10 +20,17 @@ Uniform::LightSpot::LightSpot(Uniform::Layout & layout, std::string name, bool i
 
 
 
-void Uniform::LightSpot::Put(const ::LightSpot & obj)
+void Uniform::LightSpot::Assign(const ::LightSpot & obj)
 {
-	Base.Put(obj.Base);
-	Pos.PutData(obj.Pos);
-	Dir.PutData(obj.Dir);
-	Range.Put(obj.Range);
+	Base.Assign(obj.Base);
+	Pos.Assign(obj.Pos);
+	Dir.Assign(obj.Dir);
+	Range.Assign(obj.Range);
+}
+void Uniform::LightSpot::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Base.NestedCount(total, valid);
+	Pos.NestedCount(total, valid);
+	Dir.NestedCount(total, valid);
+	Range.NestedCount(total, valid);
 }

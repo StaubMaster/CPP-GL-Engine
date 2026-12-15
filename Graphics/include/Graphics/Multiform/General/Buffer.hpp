@@ -19,8 +19,8 @@ class Buffer : public Base
 	Buffer(std::string name);
 
 	public:
-	void	PutData(Uniform::Base & uniform) override;
-	void	PutData(Uniform::Base & uniform, Shader::Base & shader) override;
+	void	Assign(Uniform::Base & uniform) override;
+	void	Assign(Uniform::Base & uniform, Shader::Base & shader) override;
 
 	public:
 	void	ChangeData(GL::BlockBinding binding);

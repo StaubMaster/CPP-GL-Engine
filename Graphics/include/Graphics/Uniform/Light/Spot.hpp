@@ -23,7 +23,10 @@ class LightSpot : public Uniform::Type<::LightSpot>
 	LightSpot(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void Put(const ::LightSpot & obj) override;
+	void	Assign(const ::LightSpot & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

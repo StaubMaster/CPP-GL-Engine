@@ -18,9 +18,15 @@ Uniform::DisplaySize::DisplaySize(Uniform::Layout & layout, std::string name, bo
 
 
 
-void Uniform::DisplaySize::Put(const ::DisplaySize & obj)
+void Uniform::DisplaySize::Assign(const ::DisplaySize & obj)
 {
-	Ratio.Put(obj.Ratio);
-	Window.Put(obj.Window);
-	Buffer.Put(obj.Buffer);
+	Ratio.Assign(obj.Ratio);
+	Window.Assign(obj.Window);
+	Buffer.Assign(obj.Buffer);
+}
+void Uniform::DisplaySize::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Ratio.NestedCount(total, valid);
+	Window.NestedCount(total, valid);
+	Buffer.NestedCount(total, valid);
 }

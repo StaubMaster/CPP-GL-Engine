@@ -19,7 +19,10 @@ class LInter : public Uniform::Type<::LInter>
 	LInter(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void	Put(const ::LInter & obj) override;
+	void	Assign(const ::LInter & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

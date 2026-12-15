@@ -23,10 +23,11 @@ FILES += \
 
 FILES += \
 	Uniform/General/Base.cpp \
-	Uniform/General/BaseFloat.cpp \
-	Uniform/General/TypeFloat.cpp \
-	Uniform/General/BaseUInt.cpp \
-	Uniform/General/TypeUInt.cpp \
+	Uniform/General/FloatFunc.cpp \
+	Uniform/General/FloatLocationBase.cpp \
+	Uniform/General/UIntFunc.cpp \
+	Uniform/General/UIntLocationBase.cpp \
+	Uniform/General/Log.cpp \
 \
 	Uniform/General/Layout.cpp \
 	Uniform/General/Buffer.cpp \
@@ -45,8 +46,6 @@ FILES += \
 	Uniform/AspectRatio.cpp \
 	Uniform/PixelSize.cpp \
 	Uniform/DisplaySize.cpp \
-\
-	Uniform/_Log.cpp \
 
 ################################################################
 
@@ -54,6 +53,7 @@ FILES += \
 	Multiform/General/Base.cpp \
 	Multiform/General/Layout.cpp \
 	Multiform/General/Buffer.cpp \
+	Multiform/General/Log.cpp \
 
 ################################################################
 

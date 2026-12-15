@@ -1,47 +1,54 @@
-#ifndef  UNIFORM_TYPE_UINT_N_HPP
-# define UNIFORM_TYPE_UINT_N_HPP
+#ifndef  UNIFORM_TYPE_UINT_HPP
+# define UNIFORM_TYPE_UINT_HPP
 
-# include "Graphics/Uniform/General/BaseUInt.hpp"
+# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/UIntLocationType.hpp"
 
 namespace Uniform
 {
 template<unsigned int Size0, unsigned int Size1> void UIntNFunc(unsigned int Index, unsigned int Count, const unsigned int * val);
 
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType>
-class TypeUInt : public Uniform::BaseUInt
+class TypeUInt : public Type<ValueType>
 {
+	private:
+	UIntLocationType<Size0, Size1, Count>	Location;
+
 	public:
-	~TypeUInt()
-	{ }
+	~TypeUInt() = default;
+
+	public:
 	TypeUInt(std::string name, bool is_dynamic = false)
-		: BaseUInt(name, is_dynamic)
+		: Type<ValueType>(name, is_dynamic)
+		, Location(name)
 	{ }
-	TypeUInt(Uniform::Layout & layout, std::string name, bool is_dynamic = false)
-		: BaseUInt(layout, name, is_dynamic)
+	TypeUInt(Layout & layout, std::string name, bool is_dynamic = false)
+		: Type<ValueType>(layout, name, is_dynamic)
+		, Location(name)
 	{ }
 
-	protected:
-	void	PutData(const unsigned int * val) override
+	public:
+	void	Locate(Shader::Base & shader) override
 	{
-		UIntNFunc<Size0, Size1>(Index, Count, val);
+		Location.Locate(shader);
 	}
 
 	public:
-	void	Put(const ValueType & obj)
+	void	Put(const ValueType & data) override
 	{
-		PutVoid(&obj);
+		Location.Put((const unsigned int *)&data);
 	}
-	void	Put(const ValueType * obj)
+
+	public:
+	void	LogLine() const override
 	{
-		PutVoid(obj);
+		Location.LogLine();
+	}
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override
+	{
+		Location.NestedCount(total, valid);
 	}
 };
-
-template<> void UIntNFunc<1, 1>(unsigned int Index, unsigned int Count, const unsigned int * val);
-template<> void UIntNFunc<2, 1>(unsigned int Index, unsigned int Count, const unsigned int * val);
-template<> void UIntNFunc<3, 1>(unsigned int Index, unsigned int Count, const unsigned int * val);
-template<> void UIntNFunc<4, 1>(unsigned int Index, unsigned int Count, const unsigned int * val);
-
 };
 
 #endif

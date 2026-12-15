@@ -18,9 +18,15 @@ Uniform::RangeF::RangeF(Uniform::Layout & layout, std::string name, bool is_dyna
 
 
 
-void Uniform::RangeF::Put(const ::RangeF & obj)
+void Uniform::RangeF::Assign(const ::RangeF & obj)
 {
-	Min.PutData(obj.GetMin());
-	Len.PutData(obj.Length());
-	Max.PutData(obj.GetMax());
+	Min.Assign(obj.GetMin());
+	Len.Assign(obj.Length());
+	Max.Assign(obj.GetMax());
+}
+void Uniform::RangeF::NestedCount(unsigned int & total, unsigned int & valid) const
+{
+	Min.NestedCount(total, valid);
+	Len.NestedCount(total, valid);
+	Max.NestedCount(total, valid);
 }

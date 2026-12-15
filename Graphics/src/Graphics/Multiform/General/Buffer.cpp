@@ -12,19 +12,18 @@ Multiform::Buffer::Buffer(std::string name)
 
 
 
-void Multiform::Buffer::PutData(Uniform::Base & uniform)
+void Multiform::Buffer::Assign(Uniform::Base & uniform)
 {
 	(void)uniform;
 }
-void Multiform::Buffer::PutData(Uniform::Base & uniform, Shader::Base & shader)
+void Multiform::Buffer::Assign(Uniform::Base & uniform, Shader::Base & shader)
 {
 	ShaderBlockBinding shader_block_binding(shader, Binding);
 	Uniform::Buffer * uniform_type = dynamic_cast<Uniform::Buffer *>(&uniform);
 	if (uniform_type != nullptr)
 	{
-		uniform_type -> Put(shader_block_binding);
+		uniform_type -> Assign(shader_block_binding);
 	}
-	//uniform.PutData(&shader_block_binding);
 }
 void Multiform::Buffer::ChangeData(GL::BlockBinding binding)
 {

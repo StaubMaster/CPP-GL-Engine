@@ -21,7 +21,10 @@ class DisplaySize : public Uniform::Type<::DisplaySize>
 	DisplaySize(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
-	void Put(const ::DisplaySize & obj) override;
+	void	Assign(const ::DisplaySize & obj) override;
+
+	public:
+	void	NestedCount(unsigned int & total, unsigned int & valid) const override;
 };
 };
 

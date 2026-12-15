@@ -5,11 +5,11 @@
 # include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/General/GArray.hpp"
 
-# include "Graphics/Uniform/General/BaseFloat.hpp"
-# include "Graphics/Uniform/General/TypeFloat.hpp"
+//# include "Graphics/Uniform/General/BaseFloat.hpp"
+//# include "Graphics/Uniform/General/TypeFloat.hpp"
 
-# include "Graphics/Uniform/General/BaseUInt.hpp"
-# include "Graphics/Uniform/General/TypeUInt.hpp"
+//# include "Graphics/Uniform/General/BaseUInt.hpp"
+//# include "Graphics/Uniform/General/TypeUInt.hpp"
 
 # include "Graphics/Uniform/TypeDefs/Float.hpp"
 # include "Graphics/Uniform/TypeDefs/UInt.hpp"
