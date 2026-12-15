@@ -17,32 +17,46 @@ FILES += \
 	Shader/Code.cpp \
 	Shader/Base.cpp \
 	Shader/_Log.cpp \
-	ShaderBlockBinding.cpp \
 
 ################################################################
 
 FILES += \
 	Uniform/General/Base.cpp \
-	Uniform/General/FloatFunc.cpp \
-	Uniform/General/FloatLocationBase.cpp \
-	Uniform/General/UIntFunc.cpp \
-	Uniform/General/UIntLocationBase.cpp \
+	\
+	Uniform/General/FloatLocation.cpp \
+	Uniform/General/FloatType.cpp \
+	\
+	Uniform/General/UIntLocation.cpp \
+	Uniform/General/UIntType.cpp \
+	\
 	Uniform/General/Log.cpp \
-\
+	\
 	Uniform/General/Layout.cpp \
 	Uniform/General/Buffer.cpp \
 \
+	Uniform/TypeDefs/VectorF2.cpp \
+	Uniform/TypeDefs/Matrix2x2.cpp \
+	Uniform/TypeDefs/Matrix3x3.cpp \
+	Uniform/TypeDefs/Matrix4x4.cpp \
+	\
+	Uniform/TypeDefs/Float.cpp \
+	Uniform/TypeDefs/DepthFactors.cpp \
+	\
+	Uniform/TypeDefs/ColorF4.cpp \
+	\
+	Uniform/TypeDefs/Angle.cpp \
+\
 	Uniform/Trans2D.cpp \
 	Uniform/Trans3D.cpp \
-\
+	\
 	Uniform/Depth.cpp \
 	Uniform/RangeF.cpp \
-\
+	\
 	Uniform/Light/Base.cpp \
 	Uniform/Light/Point.cpp \
 	Uniform/Light/Direction.cpp \
 	Uniform/Light/Spot.cpp \
-\
+	\
 	Uniform/AspectRatio.cpp \
 	Uniform/PixelSize.cpp \
 	Uniform/DisplaySize.cpp \
@@ -54,6 +68,14 @@ FILES += \
 	Multiform/General/Layout.cpp \
 	Multiform/General/Buffer.cpp \
 	Multiform/General/Log.cpp \
+\
+	Multiform/TypeDefs/Matrix4x4.cpp \
+	\
+	Multiform/TypeDefs/Angle.cpp \
+\
+	Multiform/TypeDefs/Depth.cpp \
+	\
+	Multiform/TypeDefs/DisplaySize.cpp \
 
 ################################################################
 

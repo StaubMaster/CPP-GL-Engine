@@ -29,11 +29,12 @@ class Base
 	Base(Layout & layout, std::string name, bool is_dynamic);
 
 	public:
+	virtual void	Forget() = 0;
 	virtual void	Locate(Shader::Base & shader) = 0;
 
 	public:
-	void	UpdateData();
-	void	UpdateData(Shader::Base & shader);
+	virtual void	UpdateData() = 0;
+	//virtual void	UpdateData(Shader::Base & shader) = 0;
 
 	public:
 	//virtual void	LogInfo() const;

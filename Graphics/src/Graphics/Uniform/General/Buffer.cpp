@@ -2,7 +2,7 @@
 #include "Graphics/Uniform/General/Layout.hpp"
 #include "Graphics/Shader/Base.hpp"
 
-#include "Graphics/ShaderBlockBinding.hpp"
+//#include "Graphics/ShaderBlockBinding.hpp"
 
 
 
@@ -20,13 +20,19 @@ Uniform::Buffer::Buffer(Uniform::Layout & layout, std::string name, bool is_dyna
 void Uniform::Buffer::Locate(Shader::Base & shader)
 {
 	Index = shader.FindUniformBlockIndex(Name.c_str());
+	Shader = &shader;
 }
 
 
 
-void Uniform::Buffer::Assign(const ShaderBlockBinding & data)
+void Uniform::Buffer::Assign(const GL::BlockBinding & data)
 {
-	data.Bind(Index);
+	//data.Bind(Index);
+	//Shader.BindUniformBlockIndex(index, Binding);
+	if (Shader != nullptr)
+	{
+		Shader -> BindUniformBlockIndex(Index, data);
+	}
 }
 
 
@@ -36,3 +42,12 @@ void Uniform::Buffer::NestedCount(unsigned int & total, unsigned int & valid) co
 	total++;
 	valid += (Index != 0xFFFFFFFF);
 }
+
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<GL::BlockBinding>;
+};

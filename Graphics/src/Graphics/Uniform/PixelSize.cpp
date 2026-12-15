@@ -26,3 +26,12 @@ void Uniform::PixelSize::NestedCount(unsigned int & total, unsigned int & valid)
 	Full.NestedCount(total, valid);
 	Half.NestedCount(total, valid);
 }
+
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<::PixelSize>;
+};

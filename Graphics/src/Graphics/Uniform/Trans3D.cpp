@@ -27,3 +27,12 @@ void Uniform::Trans3D::NestedCount(unsigned int & total, unsigned int & valid) c
 	Pos.NestedCount(total, valid);
 	Rot.NestedCount(total, valid);
 }
+
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<::Trans3D>;
+};

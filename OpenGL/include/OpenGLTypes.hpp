@@ -51,7 +51,7 @@ namespace GL
 
 
 	//	Uniform
-	typedef int UniformLocation;
+	typedef int UniformLocation; // None = -1
 
 
 
@@ -73,8 +73,8 @@ namespace GL
 
 
 	//	Block
-	typedef unsigned int BlockIndex;
-	typedef unsigned int BlockBinding;
+	typedef unsigned int BlockIndex; // Invalid = GL_INVALID_INDEX (= -1 ?)
+	typedef unsigned int BlockBinding; // None = -1
 
 
 

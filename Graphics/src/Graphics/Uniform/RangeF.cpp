@@ -30,3 +30,12 @@ void Uniform::RangeF::NestedCount(unsigned int & total, unsigned int & valid) co
 	Len.NestedCount(total, valid);
 	Max.NestedCount(total, valid);
 }
+
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<::RangeF>;
+};

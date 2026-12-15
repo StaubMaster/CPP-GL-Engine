@@ -5,14 +5,13 @@
 
 struct DisplaySize;
 
-struct ShaderBlockBinding;
-
 namespace Uniform
 {
-class Buffer : public Type<ShaderBlockBinding>
+class Buffer : public Type<GL::BlockBinding>
 {
 	public:
 	GL::BlockIndex	Index = 0xFFFFFFFF;
+	Shader::Base *	Shader = nullptr;
 
 	public:
 	Buffer(std::string name, bool is_dynamic = false);
@@ -22,7 +21,7 @@ class Buffer : public Type<ShaderBlockBinding>
 	void	Locate(Shader::Base & shader) override;
 
 	public:
-	void	Assign(const ShaderBlockBinding & data) override;
+	void	Assign(const GL::BlockBinding & data) override;
 
 	public:
 	//void	LogInfo() const override;

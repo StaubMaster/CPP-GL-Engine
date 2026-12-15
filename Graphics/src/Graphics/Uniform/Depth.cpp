@@ -31,3 +31,11 @@ void Uniform::Depth::NestedCount(unsigned int & total, unsigned int & valid) con
 	Color.NestedCount(total, valid);
 }
 
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<::Depth>;
+};

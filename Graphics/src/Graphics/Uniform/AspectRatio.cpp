@@ -22,3 +22,12 @@ void Uniform::AspectRatio::NestedCount(unsigned int & total, unsigned int & vali
 {
 	Value.NestedCount(total, valid);
 }
+
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<::AspectRatio>;
+};

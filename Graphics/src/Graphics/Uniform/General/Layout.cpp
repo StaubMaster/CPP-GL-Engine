@@ -36,15 +36,15 @@ void Uniform::Layout::Clear()
 	mDelete();
 	Uniforms.Clear();
 }
-void Uniform::Layout::Put(Uniform::Base & uniform)
+void Uniform::Layout::Register(Uniform::Base & uniform)
 {
 	Uniforms.Insert(&uniform);
 }
-void Uniform::Layout::Put(Uniform::Base * uniform)
+void Uniform::Layout::Register(Uniform::Base * uniform)
 {
 	if (uniform != nullptr)
 	{
-		Uniforms.Insert(uniform);
+		Register(*uniform);
 	}
 }
 
@@ -53,6 +53,10 @@ void Uniform::Layout::Put(Uniform::Base * uniform)
 void Uniform::Layout::AssignShader(::Shader::Base & shader)
 {
 	Shader = &shader;
+}
+void Uniform::Layout::AssignShader(::Shader::Base * shader)
+{
+	Shader = shader;
 }
 
 
@@ -88,10 +92,16 @@ void Uniform::Layout::Bind()
 
 void Uniform::Layout::Locate()
 {
-	if (Shader == nullptr) { return; }
-	for (unsigned int i = 0; i < Uniforms.Count(); i++)
+	if (Shader == nullptr)
 	{
-		Uniforms[i] -> Locate(*Shader);
+
+	}
+	else
+	{
+		for (unsigned int i = 0; i < Uniforms.Count(); i++)
+		{
+			Uniforms[i] -> Locate(*Shader);
+		}
 	}
 }
 
@@ -120,7 +130,7 @@ void Uniform::Layout::UpdateData()
 			uniform -> UpdateData();
 		}
 	}
-	if (Shader != nullptr)
+	/*if (Shader != nullptr)
 	{
 		for (unsigned int i = 0; i < Uniforms.Count(); i++)
 		{
@@ -130,14 +140,15 @@ void Uniform::Layout::UpdateData()
 				uniform -> UpdateData(*Shader);
 			}
 		}
-	}
+	}*/
+	// Clear all Multiforms to null
 }
 
 // why is this in Layout ?
-void Uniform::Layout::BindBlock(Buffer & uniform, GL::BlockBinding binding)
+/*void Uniform::Layout::BindBlock(Buffer & uniform, GL::BlockBinding binding)
 {
 	if (Shader != nullptr)
 	{
 		Shader -> BindUniformBlockIndex(uniform.Index, binding);
 	}
-}
+}*/

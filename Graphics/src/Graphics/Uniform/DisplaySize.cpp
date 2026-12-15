@@ -30,3 +30,12 @@ void Uniform::DisplaySize::NestedCount(unsigned int & total, unsigned int & vali
 	Window.NestedCount(total, valid);
 	Buffer.NestedCount(total, valid);
 }
+
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<::DisplaySize>;
+};

@@ -14,28 +14,20 @@ class Type : public Base
 	Type() = delete;
 
 	protected:
-	Type(std::string name, bool is_dynamic)
-		: Base(name, is_dynamic)
-	{ }
-	Type(Layout & layout, std::string name, bool is_dynamic)
-		: Base(layout, name, is_dynamic)
-	{ }
+	Type(std::string name, bool is_dynamic);
+	Type(Layout & layout, std::string name, bool is_dynamic);
 
 	public:
-	virtual void	Locate(Shader::Base & shader) override
-	{
-		(void)shader;
-	}
+	virtual	void	Forget() override;
+	virtual	void	Locate(Shader::Base & shader) override;
 
 	public:
-	void	Assign(const TypeData * data)
-	{
-		if (data != nullptr)
-		{
-			Assign(*data);
-		}
-	}
-	virtual void	Assign(const TypeData & data) = 0;
+			void	Assign(const TypeData * data);
+	virtual	void	Assign(const TypeData & data) = 0;
+
+	public:
+	void	UpdateData() override;
+	//void	UpdateData(Shader::Base & shader) override;
 };
 };
 

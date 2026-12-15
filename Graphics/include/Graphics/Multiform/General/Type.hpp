@@ -3,10 +3,6 @@
 
 # include "Graphics/Multiform/General/Base.hpp"
 
-# include "Graphics/Uniform/General/Type.hpp"
-
-# include "Graphics/Shader/Base.hpp"
-
 namespace Multiform
 {
 template <typename TypeData>
@@ -20,31 +16,14 @@ class Type : public Base
 	Type() = delete;
 
 	public:
-	Type(std::string name)
-		: Base(name)
-	{ }
+	Type(std::string name);
+
+	//public:
+	//void	Assign(Uniform::Base & uniform) override;
+	//void	Assign(Uniform::Base & uniform, Shader::Base & shader) override;
 
 	public:
-	void	Assign(Uniform::Base & uniform_base) override
-	{
-		Uniform::Type<TypeData> * uniform_type = dynamic_cast<Uniform::Type<TypeData> *>(&uniform_base);
-		if (uniform_type != nullptr)
-		{
-			uniform_type -> Assign(Data);
-		}
-	}
-	void	Assign(Uniform::Base & uniform, Shader::Base & shader) override
-	{
-		(void)uniform;
-		(void)shader;
-	}
-
-	public:
-	void	Assign(const TypeData & data)
-	{
-		Data = data;
-		DataChanged();
-	}
+	void	Assign(const TypeData & data);
 };
 };
 

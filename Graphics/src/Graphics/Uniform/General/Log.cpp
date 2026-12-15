@@ -3,8 +3,8 @@
 #include <sstream>
 
 #include "Graphics/Uniform/General/Base.hpp"
-#include "Graphics/Uniform/General/FloatLocationBase.hpp"
-#include "Graphics/Uniform/General/UIntLocationBase.hpp"
+#include "Graphics/Uniform/General/FloatLocation.hpp"
+#include "Graphics/Uniform/General/UIntLocation.hpp"
 #include "Graphics/Uniform/General/Buffer.hpp"
 #include "Graphics/Uniform/General/Layout.hpp"
 
@@ -26,7 +26,7 @@ void Uniform::Base::LogLine() const
 	Debug::Log << '\n';
 }
 
-void Uniform::FloatLocationBase::LogLine() const
+void Uniform::FloatLocation::LogLine() const
 {
 	Debug::Log << Debug::Tabs << '"' << (Name) << '"';
 	Debug::Log << ':';
@@ -41,7 +41,7 @@ void Uniform::FloatLocationBase::LogLine() const
 	Debug::Log << '\n';
 }
 
-void Uniform::UIntLocationBase::LogLine() const
+void Uniform::UIntLocation::LogLine() const
 {
 	Debug::Log << Debug::Tabs << '"' << (Name) << '"';
 	Debug::Log << ':';

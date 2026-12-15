@@ -37,9 +37,9 @@ class Base
 	void	Register(Uniform::Layout & layout);
 	void	Register(Uniform::Layout * layout);
 
-	public:
-	virtual void	Assign(Uniform::Base & uniform) = 0;
-	virtual void	Assign(Uniform::Base & uniform, Shader::Base & shader) = 0;
+	//public:
+	//virtual void	Assign(Uniform::Base & uniform) = 0;
+	//virtual void	Assign(Uniform::Base & uniform, Shader::Base & shader) = 0;
 
 	public:
 	void	DataChanged();

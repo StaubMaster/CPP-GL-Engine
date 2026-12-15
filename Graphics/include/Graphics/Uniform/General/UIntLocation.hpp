@@ -1,5 +1,5 @@
-#ifndef  UNIFORM_UINT_LOCATION_BASE_HPP
-# define UNIFORM_UINT_LOCATION_BASE_HPP
+#ifndef  UNIFORM_UINT_LOCATION_HPP
+# define UNIFORM_UINT_LOCATION_HPP
 
 # include "OpenGLTypes.hpp"
 
@@ -9,21 +9,24 @@ namespace Shader { class Base; };
 
 namespace Uniform
 {
-class UIntLocationBase
+class UIntLocation
 {
 	public:
 	std::string				Name;
 	GL::UniformLocation		Index = 0xFFFFFFFF;
 
-	protected:
-	virtual ~UIntLocationBase() = default;
-	UIntLocationBase(std::string name);
+	public:
+	virtual ~UIntLocation() = default;
+	UIntLocation() = delete;
+	public:
+	UIntLocation(std::string name);
 
 	public:
 	void	Locate(Shader::Base & shader);
 
 	public:
-	virtual void	Put(const unsigned int * data) = 0;
+	template<unsigned int Size0, unsigned int Size1>
+	void	Assign(unsigned int count, const unsigned int * data);
 
 	public:
 	//void	LogInfo() const;

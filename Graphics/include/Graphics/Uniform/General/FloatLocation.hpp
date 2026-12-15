@@ -1,5 +1,5 @@
-#ifndef  UNIFORM_FLOAT_LOCATION_BASE_HPP
-# define UNIFORM_FLOAT_LOCATION_BASE_HPP
+#ifndef  UNIFORM_FLOAT_LOCATION_HPP
+# define UNIFORM_FLOAT_LOCATION_HPP
 
 # include "OpenGLTypes.hpp"
 
@@ -9,21 +9,24 @@ namespace Shader { class Base; };
 
 namespace Uniform
 {
-class FloatLocationBase
+class FloatLocation
 {
 	public:
 	std::string				Name;
 	GL::UniformLocation		Index = 0xFFFFFFFF;
 
-	protected:
-	virtual ~FloatLocationBase() = default;
-	FloatLocationBase(std::string name);
+	public:
+	~FloatLocation() = default;
+	FloatLocation() = delete;
+	public:
+	FloatLocation(std::string name);
 
 	public:
 	void	Locate(Shader::Base & shader);
 
 	public:
-	virtual void	Assign(const float * data) = 0;
+	template<unsigned int Size0, unsigned int Size1>
+	void	Assign(unsigned int count, const float * data);
 
 	public:
 	//void	LogInfo() const;

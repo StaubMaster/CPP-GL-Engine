@@ -6,7 +6,7 @@
 # include "Graphics/Uniform/General/GArray.hpp"
 
 //# include "Graphics/Uniform/General/BaseFloat.hpp"
-//# include "Graphics/Uniform/General/TypeFloat.hpp"
+//# include "Graphics/Uniform/General/FloatType.hpp"
 
 //# include "Graphics/Uniform/General/BaseUInt.hpp"
 //# include "Graphics/Uniform/General/TypeUInt.hpp"

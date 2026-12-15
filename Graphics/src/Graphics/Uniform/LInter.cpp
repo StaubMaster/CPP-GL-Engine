@@ -26,3 +26,12 @@ void Uniform::LInter::NestedCount(unsigned int & total, unsigned int & valid) co
 	T0.NestedCount(total, valid);
 	T1.NestedCount(total, valid);
 }
+
+
+
+#include "../src/Graphics/Uniform/General/Type.cpp"
+
+namespace Uniform
+{
+template class Type<::LInter>;
+};

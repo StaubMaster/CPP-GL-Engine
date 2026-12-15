@@ -19,22 +19,22 @@ Uniform::Base::Base(Uniform::Layout & layout, std::string name, bool is_dynamic)
 	: Name(name)
 	, IsDynamic(is_dynamic)
 {
-	layout.Put(this);
+	layout.Register(this);
 }
 
 
 
-void Uniform::Base::UpdateData()
+/*void Uniform::Base::UpdateData()
 {
 	if (Multiform != nullptr)
 	{
 		Multiform -> Assign(*this);
 	}
-}
-void Uniform::Base::UpdateData(Shader::Base & shader)
+}*/
+/*void Uniform::Base::UpdateData(Shader::Base & shader)
 {
 	if (Multiform != nullptr)
 	{
 		Multiform -> Assign(*this, shader);
 	}
-}
+}*/
