@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/TypeDefs/ColorF4.hpp"
+#include "Graphics/Uniform/ColorF4.hpp"
 #include "ValueType/Color/F4.hpp"
 
 #include "../src/Graphics/Uniform/General/Type.cpp"

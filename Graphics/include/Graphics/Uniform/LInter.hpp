@@ -2,7 +2,7 @@
 # define UNIFORM_LINTER_HPP
 
 # include "Graphics/Uniform/General/Type.hpp"
-# include "Graphics/Uniform/TypeDefs/Float.hpp"
+# include "Graphics/Uniform/Float.hpp"
 
 struct LInter;
 

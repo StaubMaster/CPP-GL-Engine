@@ -31,27 +31,26 @@ template <typename TypeData> void Uniform::Type<TypeData>::Assign(const TypeData
 #include "Graphics/Multiform/General/Base.hpp"
 #include "Graphics/Multiform/General/Type.hpp"
 
-template <typename TypeData> void Uniform::Type<TypeData>::UpdateData()
+template <typename TypeData> void Uniform::Type<TypeData>::Update()
 {
 	::Multiform::Type<TypeData> * multiform = dynamic_cast<::Multiform::Type<TypeData> *>(Multiform);
 	if (multiform != nullptr)
 	{
 		Assign(multiform -> Data);
 	}
-	/*if (Multiform != nullptr)
-	{
-		Multiform -> Assign(*this);
-	}*/
 }
-/*template <typename TypeData> void Uniform::Type<TypeData>::UpdateData(Shader::Base & shader)
+
+/* i dont like Uniforms casting Multiforms ?
+Multiform Pointer is needed for Clearing when Uniform is removed
+have Data Pointer in Uniform
+just use that directly ?
+
+Type::Assign(data) { Data = &data; }
+Compound::Assign(data)
 {
-	::Multiform::Type<TypeData> * multiform = dynamic_cast<::Multiform::Type<TypeData> *>(Multiform);
-	if (multiform != nullptr)
-	{
-		Assign(multiform -> Data, shader);
-	}
-	if (Multiform != nullptr)
-	{
-		Multiform -> Assign(*this, shader);
-	}
-}*/
+	Type::Assign(data)
+	Component0::Assign(data);
+	Component1::Assign(data);
+	Component2::Assign(data);
+}
+*/

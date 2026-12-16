@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/TypeDefs/VectorF2.hpp"
+#include "Graphics/Uniform/VectorF2.hpp"
 #include "ValueType/Vector/F2.hpp"
 
 #include "../src/Graphics/Uniform/General/Type.cpp"

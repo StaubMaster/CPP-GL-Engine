@@ -3,7 +3,7 @@
 
 # include "Graphics/Uniform/General/Type.hpp"
 # include "Graphics/Uniform/Light/Base.hpp"
-# include "Graphics/Uniform/TypeDefs/VectorF3.hpp"
+# include "Graphics/Uniform/VectorF3.hpp"
 # include "Graphics/Uniform/RangeF.hpp"
 
 struct LightSpot;

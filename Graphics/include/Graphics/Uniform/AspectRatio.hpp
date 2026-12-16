@@ -2,7 +2,7 @@
 # define UNIFORM_ASPECT_RATIO_HPP
 
 # include "Graphics/Uniform/General/Type.hpp"
-# include "Graphics/Uniform/TypeDefs/VectorF2.hpp"
+# include "Graphics/Uniform/VectorF2.hpp"
 
 struct AspectRatio;
 

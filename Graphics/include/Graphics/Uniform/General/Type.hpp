@@ -20,14 +20,15 @@ class Type : public Base
 	public:
 	virtual	void	Forget() override;
 	virtual	void	Locate(Shader::Base & shader) override;
+	// Compounds should override them to Find their Components
 
 	public:
 			void	Assign(const TypeData * data);
 	virtual	void	Assign(const TypeData & data) = 0;
 
 	public:
-	void	UpdateData() override;
-	//void	UpdateData(Shader::Base & shader) override;
+	void	Update() override;
+	// Compounds should also Update() their Components
 };
 };
 

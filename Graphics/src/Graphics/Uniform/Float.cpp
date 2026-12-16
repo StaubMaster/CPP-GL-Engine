@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/TypeDefs/Float.hpp"
+#include "Graphics/Uniform/Float.hpp"
 
 #include "../src/Graphics/Uniform/General/Type.cpp"
 #include "../src/Graphics/Uniform/General/FloatType.cpp"

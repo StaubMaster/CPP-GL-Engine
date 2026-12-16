@@ -18,6 +18,7 @@ class Buffer : public Type<GL::BlockBinding>
 	Buffer(Uniform::Layout & layout, std::string name, bool is_dynamic = false);
 
 	public:
+	void	Forget() override;
 	void	Locate(Shader::Base & shader) override;
 
 	public:

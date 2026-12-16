@@ -22,6 +22,7 @@ class FloatLocation
 	FloatLocation(std::string name);
 
 	public:
+	void	Forget();
 	void	Locate(Shader::Base & shader);
 
 	public:

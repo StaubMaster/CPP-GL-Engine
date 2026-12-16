@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/TypeDefs/Matrix2x2.hpp"
+#include "Graphics/Uniform/Matrix2x2.hpp"
 #include "ValueType/Matrix/2x2.hpp"
 
 #include "../src/Graphics/Uniform/General/Type.cpp"

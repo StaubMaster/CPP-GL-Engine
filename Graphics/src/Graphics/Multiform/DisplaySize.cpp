@@ -1,4 +1,4 @@
-#include "Graphics/Multiform/TypeDefs/DisplaySize.hpp"
+#include "Graphics/Multiform/DisplaySize.hpp"
 
 #include "../src/Graphics/Multiform/General/Type.cpp"
 

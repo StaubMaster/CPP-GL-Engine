@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/TypeDefs/Angle.hpp"
+#include "Graphics/Uniform/Angle.hpp"
 #include "ValueType/Angle.hpp"
 
 #include "../src/Graphics/Uniform/General/Type.cpp"

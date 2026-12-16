@@ -49,7 +49,7 @@ void Shader::Base::Bind()
 		GL::UseProgram(ID);
 		if (Layout != nullptr)
 		{
-			Layout -> UpdateData();
+			Layout -> Update();
 		}
 	}
 }

@@ -2,9 +2,9 @@
 # define UNIFORM_DEPTH_HPP
 
 # include "Graphics/Uniform/General/Type.hpp"
-# include "Graphics/Uniform/TypeDefs/DepthFactors.hpp"
+# include "Graphics/Uniform/DepthFactors.hpp"
 # include "Graphics/Uniform/RangeF.hpp"
-# include "Graphics/Uniform/TypeDefs/ColorF4.hpp"
+# include "Graphics/Uniform/ColorF4.hpp"
 
 struct Depth;
 

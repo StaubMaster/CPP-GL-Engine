@@ -2,8 +2,8 @@
 # define UNIFORM_TRANS_2D_HPP
 
 # include "Graphics/Uniform/General/Type.hpp"
-# include "Graphics/Uniform/TypeDefs/VectorF2.hpp"
-# include "Graphics/Uniform/TypeDefs/Matrix2x2.hpp"
+# include "Graphics/Uniform/VectorF2.hpp"
+# include "Graphics/Uniform/Matrix2x2.hpp"
 
 struct Trans2D;
 

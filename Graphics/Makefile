@@ -34,22 +34,26 @@ FILES += \
 	Uniform/General/Layout.cpp \
 	Uniform/General/Buffer.cpp \
 \
-	Uniform/TypeDefs/VectorF2.cpp \
-	Uniform/TypeDefs/Matrix2x2.cpp \
-	Uniform/TypeDefs/Matrix3x3.cpp \
-	Uniform/TypeDefs/Matrix4x4.cpp \
+	Uniform/Float.cpp \
+	Uniform/UInt.cpp \
 	\
-	Uniform/TypeDefs/Float.cpp \
-	Uniform/TypeDefs/DepthFactors.cpp \
+	Uniform/ColorF4.cpp \
 	\
-	Uniform/TypeDefs/ColorF4.cpp \
+	Uniform/VectorF2.cpp \
+	Uniform/VectorF3.cpp \
 	\
-	Uniform/TypeDefs/Angle.cpp \
-\
+	Uniform/Matrix2x2.cpp \
+	Uniform/Matrix3x3.cpp \
+	Uniform/Matrix4x4.cpp \
+	\
+	Uniform/Angle.cpp \
+	\
 	Uniform/Trans2D.cpp \
 	Uniform/Trans3D.cpp \
 	\
+	Uniform/DepthFactors.cpp \
 	Uniform/Depth.cpp \
+	\
 	Uniform/RangeF.cpp \
 	\
 	Uniform/Light/Base.cpp \
@@ -69,13 +73,17 @@ FILES += \
 	Multiform/General/Buffer.cpp \
 	Multiform/General/Log.cpp \
 \
-	Multiform/TypeDefs/Matrix4x4.cpp \
+	Multiform/Float.cpp \
 	\
-	Multiform/TypeDefs/Angle.cpp \
-\
-	Multiform/TypeDefs/Depth.cpp \
+	Multiform/Matrix4x4.cpp \
 	\
-	Multiform/TypeDefs/DisplaySize.cpp \
+	Multiform/ColorF4.cpp \
+	\
+	Multiform/Angle.cpp \
+	\
+	Multiform/Depth.cpp \
+	\
+	Multiform/DisplaySize.cpp \
 
 ################################################################
 

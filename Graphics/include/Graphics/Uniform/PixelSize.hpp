@@ -2,7 +2,7 @@
 # define UNIFORM_PIXEL_SIZE_HPP
 
 # include "Graphics/Uniform/General/Type.hpp"
-# include "Graphics/Uniform/TypeDefs/VectorF2.hpp"
+# include "Graphics/Uniform/VectorF2.hpp"
 
 struct PixelSize;
 

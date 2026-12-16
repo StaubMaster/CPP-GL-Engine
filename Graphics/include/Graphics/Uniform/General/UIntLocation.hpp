@@ -22,6 +22,7 @@ class UIntLocation
 	UIntLocation(std::string name);
 
 	public:
+	void	Forget();
 	void	Locate(Shader::Base & shader);
 
 	public:

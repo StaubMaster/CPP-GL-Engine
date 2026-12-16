@@ -2,8 +2,8 @@
 # define UNIFORM_TRANS_3D_HPP
 
 # include "Graphics/Uniform/General/Type.hpp"
-# include "Graphics/Uniform/TypeDefs/VectorF3.hpp"
-# include "Graphics/Uniform/TypeDefs/Matrix3x3.hpp"
+# include "Graphics/Uniform/VectorF3.hpp"
+# include "Graphics/Uniform/Matrix3x3.hpp"
 
 struct Trans3D;
 

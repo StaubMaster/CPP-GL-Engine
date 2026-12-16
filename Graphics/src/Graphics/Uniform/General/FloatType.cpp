@@ -13,6 +13,10 @@ template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename V
 
 
 
+template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType> void Uniform::FloatType<Size0, Size1, Count, ValueType>::Forget()
+{
+	Location.Forget();
+}
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType> void Uniform::FloatType<Size0, Size1, Count, ValueType>::Locate(Shader::Base & shader)
 {
 	Location.Locate(shader);

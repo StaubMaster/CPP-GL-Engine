@@ -10,6 +10,10 @@ Uniform::FloatLocation::FloatLocation(std::string name)
 
 
 
+void Uniform::FloatLocation::Forget()
+{
+	Index = 0xFFFFFFFF;
+}
 void Uniform::FloatLocation::Locate(Shader::Base & shader)
 {
 	Index = shader.FindUniformLocation(Name.c_str());

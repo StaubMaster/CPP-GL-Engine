@@ -120,35 +120,15 @@ Uniform::Base * Uniform::Layout::Find(const std::string & name) const
 
 
 
-void Uniform::Layout::UpdateData()
+void Uniform::Layout::Update()
 {
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
 		Uniform::Base * uniform = Uniforms[i];
 		if (uniform != nullptr)
 		{
-			uniform -> UpdateData();
+			uniform -> Update();
 		}
 	}
-	/*if (Shader != nullptr)
-	{
-		for (unsigned int i = 0; i < Uniforms.Count(); i++)
-		{
-			Uniform::Base * uniform = Uniforms[i];
-			if (uniform != nullptr)
-			{
-				uniform -> UpdateData(*Shader);
-			}
-		}
-	}*/
 	// Clear all Multiforms to null
 }
-
-// why is this in Layout ?
-/*void Uniform::Layout::BindBlock(Buffer & uniform, GL::BlockBinding binding)
-{
-	if (Shader != nullptr)
-	{
-		Shader -> BindUniformBlockIndex(uniform.Index, binding);
-	}
-}*/

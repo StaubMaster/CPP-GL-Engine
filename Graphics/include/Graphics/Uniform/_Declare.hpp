@@ -3,13 +3,6 @@
 
 namespace Uniform
 {
-	class Base;
-
-	class FloatN;
-
-	class UIntN;
-	class UInt1;
-
 	class Float;
 	class UInt;
 
@@ -40,8 +33,6 @@ namespace Uniform
 	class AspectRatio;
 	class PixelSize;
 	class DisplaySize;
-
-	class SizeRatio2D;
 };
 
 #endif

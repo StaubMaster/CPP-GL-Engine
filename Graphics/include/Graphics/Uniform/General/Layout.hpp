@@ -47,10 +47,7 @@ class Layout
 	Base *	Find(const std::string & name) const;
 
 	public:
-	void	UpdateData();
-
-	//public:
-	//void	BindBlock(Buffer & uniform, GL::BlockBinding binding);
+	void	Update();
 
 
 

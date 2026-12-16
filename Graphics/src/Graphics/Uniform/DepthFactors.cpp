@@ -1,4 +1,4 @@
-#include "Graphics/Uniform/TypeDefs/DepthFactors.hpp"
+#include "Graphics/Uniform/DepthFactors.hpp"
 #include "ValueType/DepthFactors.hpp"
 
 #include "../src/Graphics/Uniform/General/Type.cpp"

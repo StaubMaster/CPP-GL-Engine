@@ -33,8 +33,7 @@ class Base
 	virtual void	Locate(Shader::Base & shader) = 0;
 
 	public:
-	virtual void	UpdateData() = 0;
-	//virtual void	UpdateData(Shader::Base & shader) = 0;
+	virtual void	Update() = 0;
 
 	public:
 	//virtual void	LogInfo() const;

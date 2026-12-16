@@ -10,6 +10,10 @@ Uniform::UIntLocation::UIntLocation(std::string name)
 
 
 
+void Uniform::UIntLocation::Forget()
+{
+	Index = 0xFFFFFFFF;
+}
 void Uniform::UIntLocation::Locate(Shader::Base & shader)
 {
 	Index = shader.FindUniformLocation(Name.c_str());

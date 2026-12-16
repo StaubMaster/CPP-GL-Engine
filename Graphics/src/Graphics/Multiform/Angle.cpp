@@ -1,8 +1,8 @@
-#include "Graphics/Multiform/TypeDefs/Depth.hpp"
+#include "Graphics/Multiform/Angle.hpp"
 
 #include "../src/Graphics/Multiform/General/Type.cpp"
 
 namespace Multiform
 {
-template class Type<::Depth>;
+template class Type<::Angle>;
 };

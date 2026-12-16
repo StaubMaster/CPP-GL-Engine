@@ -3,8 +3,6 @@
 
 namespace Multiform
 {
-	class Base;
-
 	class Float;
 
 	class Matrix;
@@ -16,8 +14,8 @@ namespace Multiform
 	class Depth;
 	class DepthFactors;
 
-//	class LInter;
 	class RangeF;
+//	class LInter;
 
 	class Trans2D;
 	class Trans3D;
