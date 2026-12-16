@@ -4,11 +4,11 @@
 
 
 Uniform::AspectRatio::AspectRatio(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: Compound(name, is_dynamic)
 	, Value(name)
 { }
 Uniform::AspectRatio::AspectRatio(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: Compound(layout, name, is_dynamic)
 	, Value(layout, name)
 { }
 
@@ -25,9 +25,9 @@ void Uniform::AspectRatio::NestedCount(unsigned int & total, unsigned int & vali
 
 
 
-#include "../src/Graphics/Uniform/General/Type.cpp"
+#include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
-template class Type<::AspectRatio>;
+template class Compound<::AspectRatio>;
 };

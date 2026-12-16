@@ -5,10 +5,10 @@
 
 
 Uniform::Buffer::Buffer(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: TemplateType(name, is_dynamic)
 { }
 Uniform::Buffer::Buffer(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: TemplateType(layout, name, is_dynamic)
 { }
 
 
@@ -43,9 +43,9 @@ void Uniform::Buffer::NestedCount(unsigned int & total, unsigned int & valid) co
 
 
 
-#include "../src/Graphics/Uniform/General/Type.cpp"
+#include "../src/Graphics/Uniform/General/TemplateType.cpp"
 
 namespace Uniform
 {
-template class Type<GL::BlockBinding>;
+template class TemplateType<GL::BlockBinding>;
 };

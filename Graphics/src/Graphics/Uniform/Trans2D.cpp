@@ -5,12 +5,12 @@
 
 
 Uniform::Trans2D::Trans2D(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: Compound(name, is_dynamic)
 	, Pos(Name + ".Pos")
 	, Rot(Name + ".Rot")
 { }
 Uniform::Trans2D::Trans2D(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: Compound(layout, name, is_dynamic)
 	, Pos(layout, Name + ".Pos")
 	, Rot(layout, Name + ".Rot")
 { }
@@ -30,9 +30,9 @@ void Uniform::Trans2D::NestedCount(unsigned int & total, unsigned int & valid) c
 
 
 
-#include "../src/Graphics/Uniform/General/Type.cpp"
+#include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
-template class Type<::Trans2D>;
+template class Compound<::Trans2D>;
 };

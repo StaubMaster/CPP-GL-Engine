@@ -7,7 +7,7 @@
 
 
 
-#include "Graphics/Uniform/General/Base.hpp"
+#include "Graphics/Uniform/General/TemplateBase.hpp"
 
 void Multiform::Base::LogInfo() const
 {
@@ -22,7 +22,7 @@ void Multiform::Base::LogInfo() const
 	Debug::Log << Debug::TabInc;
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniform::Base * uniform = Uniforms[i];
+		Uniform::TemplateBase * uniform = Uniforms[i];
 		if (uniform != nullptr)
 		{
 			uniform -> LogLine();

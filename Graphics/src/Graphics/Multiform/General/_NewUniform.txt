@@ -1,0 +1,13 @@
+
+how can a Multiform create a new Uniform ?
+
+Uniform needs same Type as Multiform
+
+but Multiform::Matrix4x4 cannot create Uniform::Type<Matrix4x4>
+it needs to create Uniform::Matrix4x4
+
+just give the Uniform as template parameter to Multiform::Type<>
+
+
+
+

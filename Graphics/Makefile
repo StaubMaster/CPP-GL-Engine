@@ -21,7 +21,8 @@ FILES += \
 ################################################################
 
 FILES += \
-	Uniform/General/Base.cpp \
+	Uniform/General/TemplateBase.cpp \
+	Uniform/General/TemplateType.cpp \
 	\
 	Uniform/General/FloatLocation.cpp \
 	Uniform/General/FloatType.cpp \
@@ -29,10 +30,12 @@ FILES += \
 	Uniform/General/UIntLocation.cpp \
 	Uniform/General/UIntType.cpp \
 	\
-	Uniform/General/Log.cpp \
+	Uniform/General/Compound.cpp \
 	\
 	Uniform/General/Layout.cpp \
 	Uniform/General/Buffer.cpp \
+	\
+	Uniform/General/Log.cpp \
 \
 	Uniform/Float.cpp \
 	Uniform/UInt.cpp \

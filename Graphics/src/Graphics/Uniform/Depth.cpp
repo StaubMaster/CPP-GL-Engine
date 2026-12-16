@@ -4,13 +4,13 @@
 
 
 Uniform::Depth::Depth(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: Compound(name, is_dynamic)
 	, Factors(Name + ".Factors")
 	, Range(Name + ".Range")
 	, Color(Name + ".Color")
 { }
 Uniform::Depth::Depth(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: Compound(layout, name, is_dynamic)
 	, Factors(layout, Name + ".Factors")
 	, Range(layout, Name + ".Range")
 	, Color(layout, Name + ".Color")
@@ -33,9 +33,9 @@ void Uniform::Depth::NestedCount(unsigned int & total, unsigned int & valid) con
 
 
 
-#include "../src/Graphics/Uniform/General/Type.cpp"
+#include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
-template class Type<::Depth>;
+template class Compound<::Depth>;
 };

@@ -1,13 +1,13 @@
 #ifndef  UNIFORM_BUFFER_HPP
 # define UNIFORM_BUFFER_HPP
 
-# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/TemplateType.hpp"
 
 struct DisplaySize;
 
 namespace Uniform
 {
-class Buffer : public Type<GL::BlockBinding>
+class Buffer : public TemplateType<GL::BlockBinding>
 {
 	public:
 	GL::BlockIndex	Index = 0xFFFFFFFF;

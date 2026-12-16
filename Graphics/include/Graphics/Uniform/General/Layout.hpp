@@ -10,19 +10,19 @@ namespace Multiform { class Base; };
 
 namespace Uniform
 {
-class Base;
+class TemplateBase;
 class Buffer;
 class Layout
 {
 	private:
-	Container::Binary<Base *>	Uniforms;
+	Container::Binary<TemplateBase *>	Uniforms;
 	void	mDelete();
 	public:
 	bool	IsDynamic = false; // delete with Shader
 	public:
 	void	Clear();
-	void	Register(Base & uniform);
-	void	Register(Base * uniform);
+	void	Register(TemplateBase & uniform);
+	void	Register(TemplateBase * uniform);
 
 	private:
 	::Shader::Base *	Shader = nullptr;
@@ -43,8 +43,8 @@ class Layout
 	void	Bind();
 
 	public:
-	void	Locate();
-	Base *	Find(const std::string & name) const;
+	void			Locate();
+	TemplateBase *	Find(const std::string & name) const;
 
 	public:
 	void	Update();

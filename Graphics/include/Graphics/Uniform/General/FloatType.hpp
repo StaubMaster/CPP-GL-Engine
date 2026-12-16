@@ -1,13 +1,13 @@
 #ifndef  UNIFORM_FLOAT_TYPE_HPP
 # define UNIFORM_FLOAT_TYPE_HPP
 
-# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/TemplateType.hpp"
 # include "Graphics/Uniform/General/FloatLocation.hpp"
 
 namespace Uniform
 {
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType>
-class FloatType : public Type<ValueType>
+class FloatType : public TemplateType<ValueType>
 {
 	private:
 	FloatLocation	Location;

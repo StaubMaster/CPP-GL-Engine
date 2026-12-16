@@ -5,7 +5,7 @@
 #include "Graphics/Shader/Base.hpp"
 #include "Graphics/Shader/Code.hpp"
 
-#include "Graphics/Uniform/General/Base.hpp"
+#include "Graphics/Uniform/General/TemplateBase.hpp"
 #include "Graphics/Uniform/General/Layout.hpp"
 
 

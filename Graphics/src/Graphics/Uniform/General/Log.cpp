@@ -2,7 +2,7 @@
 #include "Debug.hpp"
 #include <sstream>
 
-#include "Graphics/Uniform/General/Base.hpp"
+#include "Graphics/Uniform/General/TemplateBase.hpp"
 #include "Graphics/Uniform/General/FloatLocation.hpp"
 #include "Graphics/Uniform/General/UIntLocation.hpp"
 #include "Graphics/Uniform/General/Buffer.hpp"
@@ -10,7 +10,7 @@
 
 
 
-void Uniform::Base::LogLine() const
+void Uniform::TemplateBase::LogLine() const
 {
 	//Debug::Log << Debug::Tabs << '"' << (Name) << '"' << '\n';
 	Debug::Log << Debug::Tabs << '"' << (Name) << '"';

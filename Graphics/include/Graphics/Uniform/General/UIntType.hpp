@@ -1,13 +1,13 @@
 #ifndef  UNIFORM_UINT_TYPE_HPP
 # define UNIFORM_UINT_TYPE_HPP
 
-# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/TemplateType.hpp"
 # include "Graphics/Uniform/General/UIntLocation.hpp"
 
 namespace Uniform
 {
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType>
-class UIntType : public Type<ValueType>
+class UIntType : public TemplateType<ValueType>
 {
 	private:
 	UIntLocation	Location;

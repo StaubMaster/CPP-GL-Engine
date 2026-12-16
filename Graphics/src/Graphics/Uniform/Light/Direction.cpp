@@ -4,12 +4,12 @@
 
 
 Uniform::LightDirection::LightDirection(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: Compound(name, is_dynamic)
 	, Base(Name + ".Base")
 	, Dir(Name + ".Direction")
 { }
 Uniform::LightDirection::LightDirection(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: Compound(layout, name, is_dynamic)
 	, Base(layout, Name + ".Base")
 	, Dir(layout, Name + ".Direction")
 { }

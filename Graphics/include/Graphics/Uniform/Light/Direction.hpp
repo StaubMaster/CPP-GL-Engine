@@ -1,7 +1,7 @@
 #ifndef  UNIFORM_LIGHT_DIRECTION_HPP
 # define UNIFORM_LIGHT_DIRECTION_HPP
 
-# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/Compound.hpp"
 # include "Graphics/Uniform/Light/Base.hpp"
 # include "Graphics/Uniform/VectorF3.hpp"
 
@@ -9,7 +9,7 @@ struct LightDirection;
 
 namespace Uniform
 {
-class LightDirection : public Uniform::Type<::LightDirection>
+class LightDirection : public Uniform::Compound<::LightDirection>
 {
 	private:
 	Uniform::LightBase	Base;

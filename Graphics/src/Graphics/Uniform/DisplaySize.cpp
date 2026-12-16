@@ -4,13 +4,13 @@
 
 
 Uniform::DisplaySize::DisplaySize(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: Compound(name, is_dynamic)
 	, Ratio(Name + ".Ratio")
 	, Window(Name + ".Window")
 	, Buffer(Name + ".Buffer")
 { }
 Uniform::DisplaySize::DisplaySize(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: Compound(layout, name, is_dynamic)
 	, Ratio(layout, Name + ".Ratio")
 	, Window(layout, Name + ".Window")
 	, Buffer(layout, Name + ".Buffer")
@@ -33,9 +33,9 @@ void Uniform::DisplaySize::NestedCount(unsigned int & total, unsigned int & vali
 
 
 
-#include "../src/Graphics/Uniform/General/Type.cpp"
+#include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
-template class Type<::DisplaySize>;
+template class Compound<::DisplaySize>;
 };

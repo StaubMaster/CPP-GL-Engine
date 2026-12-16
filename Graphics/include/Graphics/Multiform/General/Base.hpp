@@ -6,7 +6,7 @@
 # include "Generics/Container/Binary.hpp"
 
 namespace Shader { class Base; };
-namespace Uniform { class Layout; class Base; };
+namespace Uniform { class Layout; class TemplateBase; };
 
 namespace Multiform
 {
@@ -14,8 +14,8 @@ class Layout;
 class Base
 {
 	public:
-	std::string							Name;
-	Container::Binary<Uniform::Base *>	Uniforms;
+	std::string		Name;
+	Container::Binary<Uniform::TemplateBase *>	Uniforms;
 
 	protected:
 	virtual ~Base() = default;
@@ -31,7 +31,7 @@ class Base
 
 	public:
 	void	Clear();
-	void	ClearUniform(Uniform::Base * uniform);
+	void	ClearUniform(Uniform::TemplateBase * uniform);
 
 	public:
 	void	Register(Uniform::Layout & layout);

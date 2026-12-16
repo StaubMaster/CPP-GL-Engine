@@ -4,14 +4,14 @@
 
 
 Uniform::LightSpot::LightSpot(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: Compound(name, is_dynamic)
 	, Base(Name + ".Base")
 	, Pos(Name + ".Position")
 	, Dir(Name + ".Direction")
 	, Range(Name + ".Range")
 { }
 Uniform::LightSpot::LightSpot(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: Compound(layout, name, is_dynamic)
 	, Base(layout, Name + ".Base")
 	, Pos(layout, Name + ".Position")
 	, Dir(layout, Name + ".Direction")

@@ -1,7 +1,7 @@
 #ifndef  UNIFORM_DEPTH_HPP
 # define UNIFORM_DEPTH_HPP
 
-# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/Compound.hpp"
 # include "Graphics/Uniform/DepthFactors.hpp"
 # include "Graphics/Uniform/RangeF.hpp"
 # include "Graphics/Uniform/ColorF4.hpp"
@@ -10,7 +10,7 @@ struct Depth;
 
 namespace Uniform
 {
-class Depth : public Uniform::Type<::Depth>
+class Depth : public Uniform::Compound<::Depth>
 {
 	private:
 	Uniform::DepthFactors	Factors;

@@ -1,0 +1,7 @@
+
+should Uniform have a Name ?
+Name is needed to go into structs
+but only Location actually needs the name (to Locate)
+
+Uniform is only used for Multiforms
+

@@ -1,7 +1,7 @@
 #ifndef  UNIFORM_LIGHT_BASE_HPP
 # define UNIFORM_LIGHT_BASE_HPP
 
-# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/Compound.hpp"
 # include "Graphics/Uniform/Float.hpp"
 # include "Graphics/Uniform/ColorF4.hpp"
 
@@ -9,7 +9,7 @@ struct LightBase;
 
 namespace Uniform
 {
-class LightBase : public Uniform::Type<::LightBase>
+class LightBase : public Uniform::Compound<::LightBase>
 {
 	private:
 	Uniform::Float		Intensity;

@@ -1,5 +1,5 @@
 #include "Graphics/Uniform/General/Layout.hpp"
-#include "Graphics/Uniform/General/Base.hpp"
+#include "Graphics/Uniform/General/TemplateBase.hpp"
 
 #include "Graphics/Shader/Base.hpp"
 
@@ -36,11 +36,11 @@ void Uniform::Layout::Clear()
 	mDelete();
 	Uniforms.Clear();
 }
-void Uniform::Layout::Register(Uniform::Base & uniform)
+void Uniform::Layout::Register(Uniform::TemplateBase & uniform)
 {
 	Uniforms.Insert(&uniform);
 }
-void Uniform::Layout::Register(Uniform::Base * uniform)
+void Uniform::Layout::Register(Uniform::TemplateBase * uniform)
 {
 	if (uniform != nullptr)
 	{
@@ -105,11 +105,11 @@ void Uniform::Layout::Locate()
 	}
 }
 
-Uniform::Base * Uniform::Layout::Find(const std::string & name) const
+Uniform::TemplateBase * Uniform::Layout::Find(const std::string & name) const
 {
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniform::Base * uniform = Uniforms[i];
+		Uniform::TemplateBase * uniform = Uniforms[i];
 		if (uniform -> Name == name)
 		{
 			return uniform;
@@ -124,7 +124,7 @@ void Uniform::Layout::Update()
 {
 	for (unsigned int i = 0; i < Uniforms.Count(); i++)
 	{
-		Uniform::Base * uniform = Uniforms[i];
+		Uniform::TemplateBase * uniform = Uniforms[i];
 		if (uniform != nullptr)
 		{
 			uniform -> Update();

@@ -4,12 +4,12 @@
 
 
 Uniform::LightBase::LightBase(std::string name, bool is_dynamic)
-	: Type(name, is_dynamic)
+	: Compound(name, is_dynamic)
 	, Intensity(Name + ".Intensity")
 	, Color(Name + ".Color")
 { }
 Uniform::LightBase::LightBase(Uniform::Layout & layout, std::string name, bool is_dynamic)
-	: Type(layout, name, is_dynamic)
+	: Compound(layout, name, is_dynamic)
 	, Intensity(layout, Name + ".Intensity")
 	, Color(layout, Name + ".Color")
 { }

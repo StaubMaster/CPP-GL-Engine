@@ -3,11 +3,11 @@
 
 
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType> Uniform::FloatType<Size0, Size1, Count, ValueType>::FloatType(std::string name, bool is_dynamic)
-	: Type<ValueType>(name, is_dynamic)
+	: TemplateType<ValueType>(name, is_dynamic)
 	, Location(name)
 { }
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename ValueType> Uniform::FloatType<Size0, Size1, Count, ValueType>::FloatType(Layout & layout, std::string name, bool is_dynamic)
-	: Type<ValueType>(layout, name, is_dynamic)
+	: TemplateType<ValueType>(layout, name, is_dynamic)
 	, Location(name)
 { }
 

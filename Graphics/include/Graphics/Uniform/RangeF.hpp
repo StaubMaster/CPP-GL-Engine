@@ -1,14 +1,14 @@
 #ifndef  UNIFORM_RANGE_F_HPP
 # define UNIFORM_RANGE_F_HPP
 
-# include "Graphics/Uniform/General/Type.hpp"
+# include "Graphics/Uniform/General/Compound.hpp"
 # include "Graphics/Uniform/Float.hpp"
 
 struct RangeF;
 
 namespace Uniform
 {
-class RangeF : public Uniform::Type<::RangeF>
+class RangeF : public Uniform::Compound<::RangeF>
 {
 	private:
 	Uniform::Float	Min;

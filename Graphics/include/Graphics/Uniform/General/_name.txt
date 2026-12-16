@@ -1,0 +1,49 @@
+
+the names suck
+
+Base: is a typeless Base Class
+Type: is a Typed Base Class
+
+
+
+Uniform::Uniform<>
+Uniform::Uniform<void> is Uniform::Base
+Uniform::Uniform<Type> is Uniform::Type
+Uniform::Uniform<VectorF3> is Uniform::VectorF3
+this would not work
+it would mean that Uniform<Type> needs to derive from Uniform<void>
+
+
+
+BaseVoid
+BaseType
+
+
+
+IBase: Interface Base
+TBase: Template Base
+it is not an Interface, it stores stuff
+
+
+
+BaseVoid
+BaseTemp
+BaseTemplate
+Template
+BaseVoid
+General
+Generic
+
+
+
+Uniform::Base
+Uniform::Template
+
+
+
+TemplateBase: not actually a template, but the non Type related components of a template
+TemplateType: Template with a Type
+
+BaseFloat: Base for Float Uniforms
+BaseUInt: Base for Float Uniforms
+BaseCompound: Base for Compounds

@@ -1,5 +1,5 @@
-#ifndef  UNIFORM_BASE_HPP
-# define UNIFORM_BASE_HPP
+#ifndef  UNIFORM_TEMPLATE_BASE_HPP
+# define UNIFORM_TEMPLATE_BASE_HPP
 
 # include <string>
 
@@ -11,22 +11,24 @@ namespace Multiform { class Base; };
 namespace Uniform
 {
 class Layout;
-class Base
+class TemplateBase
 {
 	public:
 	std::string			Name;
 	Multiform::Base *	Multiform = nullptr;
 	bool				IsDynamic = false; // delete with Layout
+	// Muliform should never be set to null, as long as Uniform is part of the Multiform
+	// have a seperate Flag to indicate that there is new Data
 
 	public:
-	virtual ~Base();
-	Base() = delete;
-	Base(const Base & other) = delete;
-	Base & operator=(const Base & other) = delete;
+	virtual ~TemplateBase();
+	TemplateBase() = delete;
+	TemplateBase(const TemplateBase & other) = delete;
+	TemplateBase & operator=(const TemplateBase & other) = delete;
 
 	protected:
-	Base(std::string name, bool is_dynamic);
-	Base(Layout & layout, std::string name, bool is_dynamic);
+	TemplateBase(std::string name, bool is_dynamic);
+	TemplateBase(Layout & layout, std::string name, bool is_dynamic);
 
 	public:
 	virtual void	Forget() = 0;
