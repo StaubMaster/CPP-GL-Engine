@@ -1,59 +1,47 @@
 
-only the Multiform holds the full structure of the Data
-
-
-
-only the Locations should store Lists
-List contains a Pointer to the Shader, and the Index of the Location
-
-
-
-
-
-Shader stores Multiform Layout:
-then call Multiform::Update(Shader)
-this might loop over Data that is already up to Data / not related to the Shader
-
-there should not be that many Uniforms
-so this should be fine
-
-
-
-
-
-Shader stores List of Locations:
-how would the Locations retrieve Data ?
-there is MultiformLocation and UniformLocation
-
-MultiformLocation should store:
-Name, Data, List of UniformLocations
-
-UniformLocation should store:
-MultiformLocation
-Shader ?
-Index
-
-do UniformLocations need to store Shader ?
-UniformBuffer needs it, because it is a special case
-
-how does MultiformLocation store Data ?
-MultiformLocationFloatBase
+Uniform::Base
 {
-	List<UniformLocationFloatBase *>
-	virtual const float * Data() = 0;
+	Name
 }
-MultiformLocationFloatType<Size0, Size1, Count, Type>
+Uniform::FloatBase
 {
-	Type _Data;
-	const float * Data() override
+	List<Uniform::LocationFloatBase *>
+	virtual void Data(const float * data) = 0;
+	virtual const float * Data() const = 0;
+}
+Uniform::FloatData<Size0, Size1, Count>
+{
+	float _Data[Size0 * Size1 * Count];
+	void Data(const float * data) override
 	{
-		return (const float *)(&_Data);
+		uint i = 0;
+		for (uint i in [Size0 * Size1 * Count])
+		{
+			_Data[i] = d[i];
+		}
+	}
+	const float * Data() const override
+	{
+		return _Data;
+	}
+}
+Uniform::FloatType<Size0, Size1, Count, Type>
+{
+	void Assign(Type data)
+	{
+		Data((const float *)&data);
 	}
 }
 
-UniformLocationFloatBase
+Uniform::LocationBase
 {
-	MultiformLocationFloatBase *
+	virtual void Forget() = 0;
+	virtual void Locate() = 0;
 }
-UniformLocationFloatType<Size0, Size1>
+Uniform::LocationFloatBase
+{
+	Index
+	Uniform::FloatBase *
+}
+Uniform::LocationFloatType<Size0, Size1>
 { }

@@ -21,6 +21,15 @@ FILES += \
 ################################################################
 
 FILES += \
+	NewUniform/General/Base.cpp \
+	NewUniform/General/FloatBase.cpp \
+	NewUniform/General/FloatType.cpp \
+	NewUniform/General/LocationBase.cpp \
+	NewUniform/General/LocationFloat.cpp \
+
+################################################################
+
+FILES += \
 	Uniform/General/TemplateBase.cpp \
 	Uniform/General/TemplateType.cpp \
 	\
