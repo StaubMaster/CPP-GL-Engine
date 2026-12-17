@@ -1,4 +1,5 @@
 #include "Graphics/NewUniform/General/FloatType.hpp"
+#include "Graphics/NewUniform/General/LocationFloat.hpp"
 
 
 
@@ -8,20 +9,13 @@ template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename D
 
 
 
-template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename DataType> const float * NewUniform::FloatType<Size0, Size1, Count, DataType>::ToData() const
+template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename DataType> void NewUniform::FloatType<Size0, Size1, Count, DataType>::Assign(LocationFloat & location) const
 {
-	return (const float *)&Data;
+	location.Assign<Size0, Size1>(Count, (const float *)&Data);
 }
 
 
 
-template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename DataType> void NewUniform::FloatType<Size0, Size1, Count, DataType>::Assign(const DataType * data)
-{
-	if (data != nullptr)
-	{
-		Assign(*data);
-	}
-}
 template <unsigned int Size0, unsigned int Size1, unsigned int Count, typename DataType> void NewUniform::FloatType<Size0, Size1, Count, DataType>::Assign(const DataType & data)
 {
 	Data = data;

@@ -33,9 +33,11 @@ void Uniform::RangeF::NestedCount(unsigned int & total, unsigned int & valid) co
 
 
 
+#include "../src/Graphics/Uniform/General/TemplateType.cpp"
 #include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
+template class TemplateType<::RangeF>;
 template class Compound<::RangeF>;
 };

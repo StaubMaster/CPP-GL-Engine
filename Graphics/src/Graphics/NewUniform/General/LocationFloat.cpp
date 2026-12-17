@@ -1,20 +1,20 @@
 #include "Graphics/NewUniform/General/LocationFloat.hpp"
 #include "Graphics/NewUniform/General/FloatBase.hpp"
 
-//#include "Graphics/Shader/Base.hpp"
 #include "OpenGL.hpp"
 
 
 
-NewUniform::LocationFloat::~LocationFloat()
-{
-	Uniform.Remove(*this);
-}
 NewUniform::LocationFloat::LocationFloat(FloatBase & uniform, GL::UniformLocation index)
 	: Uniform(uniform)
 	, Index(index)
+{ }
+
+
+
+void NewUniform::LocationFloat::Update()
 {
-	Uniform.Insert(*this);
+	Uniform.Assign(*this);
 }
 
 
@@ -27,3 +27,24 @@ template<> void NewUniform::LocationFloat::Assign<4, 1>(unsigned int count, cons
 template<> void NewUniform::LocationFloat::Assign<2, 2>(unsigned int count, const float * data) { GL::UniformMatrix2fv(Index, count, false, data); }
 template<> void NewUniform::LocationFloat::Assign<3, 3>(unsigned int count, const float * data) { GL::UniformMatrix3fv(Index, count, false, data); }
 template<> void NewUniform::LocationFloat::Assign<4, 4>(unsigned int count, const float * data) { GL::UniformMatrix4fv(Index, count, false, data); }
+
+
+
+#include "OpenGL.hpp"
+#include "Debug.hpp"
+#include <sstream>
+
+void NewUniform::LocationFloat::LogLine()
+{
+	Debug::Log << Debug::Tabs << '"' << Uniform.Name << '"';
+	Debug::Log << ':';
+	if (Index == -1)
+	{
+		Debug::Log << '!';
+	}
+	else
+	{
+		Debug::Log << Index;
+	}
+	Debug::Log << '\n';
+}

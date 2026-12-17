@@ -4,6 +4,7 @@
 # include "OpenGLTypes.hpp"
 
 # include "Graphics/Shader/Code.hpp"
+# include "Graphics/NewUniform/General/LocationLayout.hpp"
 
 # include "Generics/Container/Array.hpp"
 # include "Generics/Container/Binary.hpp"
@@ -26,6 +27,9 @@ class Base
 
 	private: public:
 	Uniform::Layout *	Layout = nullptr;
+	private: public:
+	// NewUniform::Layout *
+	NewUniform::LocationLayout	NewLayout;
 
 
 

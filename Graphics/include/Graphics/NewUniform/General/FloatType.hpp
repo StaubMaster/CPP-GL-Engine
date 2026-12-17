@@ -17,11 +17,9 @@ class FloatType : public FloatBase
 	public:
 	DataType	Data;
 	public:
-	const float *	ToData() const override;
-
-	public:
-	void	Assign(const DataType * data);
 	void	Assign(const DataType & data);
+	public:
+	void	Assign(LocationFloat & location) const override;
 };
 };
 

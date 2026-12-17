@@ -33,9 +33,11 @@ void Uniform::DisplaySize::NestedCount(unsigned int & total, unsigned int & vali
 
 
 
+#include "../src/Graphics/Uniform/General/TemplateType.cpp"
 #include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
+template class TemplateType<::DisplaySize>;
 template class Compound<::DisplaySize>;
 };

@@ -22,10 +22,33 @@ FILES += \
 
 FILES += \
 	NewUniform/General/Base.cpp \
+	NewUniform/General/Compound.cpp \
 	NewUniform/General/FloatBase.cpp \
-	NewUniform/General/FloatType.cpp \
+	NewUniform/General/Buffer.cpp \
+	NewUniform/General/Layout.cpp \
+	\
 	NewUniform/General/LocationBase.cpp \
 	NewUniform/General/LocationFloat.cpp \
+	NewUniform/General/LocationBuffer.cpp \
+	NewUniform/General/LocationLayout.cpp \
+\
+	NewUniform/Float.cpp \
+	\
+	NewUniform/VectorF2.cpp \
+	NewUniform/VectorF3.cpp \
+	NewUniform/Matrix4x4.cpp \
+	\
+	NewUniform/Angle.cpp \
+	NewUniform/RangeF.cpp \
+	\
+	NewUniform/ColorF4.cpp \
+	\
+	NewUniform/Depth.cpp \
+	NewUniform/DepthFactors.cpp \
+	\
+	NewUniform/AspectRatio.cpp \
+	NewUniform/PixelSize.cpp \
+	NewUniform/DisplaySize.cpp \
 
 ################################################################
 

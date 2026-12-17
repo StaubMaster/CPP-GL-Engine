@@ -29,9 +29,11 @@ void Uniform::PixelSize::NestedCount(unsigned int & total, unsigned int & valid)
 
 
 
+#include "../src/Graphics/Uniform/General/TemplateType.cpp"
 #include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
+template class TemplateType<::PixelSize>;
 template class Compound<::PixelSize>;
 };

@@ -30,9 +30,11 @@ void Uniform::Trans3D::NestedCount(unsigned int & total, unsigned int & valid) c
 
 
 
+#include "../src/Graphics/Uniform/General/TemplateType.cpp"
 #include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
+template class TemplateType<::Trans3D>;
 template class Compound<::Trans3D>;
 };

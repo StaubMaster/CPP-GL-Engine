@@ -17,3 +17,10 @@ template <typename ValueType> void Uniform::Compound<ValueType>::Locate(Shader::
 {
 	(void)shader;
 }
+
+
+
+template <typename ValueType> void Uniform::Compound<ValueType>::Update()
+{
+	TemplateType<ValueType>::Update();
+}

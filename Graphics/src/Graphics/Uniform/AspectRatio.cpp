@@ -25,9 +25,11 @@ void Uniform::AspectRatio::NestedCount(unsigned int & total, unsigned int & vali
 
 
 
+#include "../src/Graphics/Uniform/General/TemplateType.cpp"
 #include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
+template class TemplateType<::AspectRatio>;
 template class Compound<::AspectRatio>;
 };

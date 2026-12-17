@@ -51,6 +51,7 @@ void Shader::Base::Bind()
 		{
 			Layout -> Update();
 		}
+		NewLayout.Update();
 	}
 }
 

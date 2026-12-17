@@ -33,9 +33,11 @@ void Uniform::Depth::NestedCount(unsigned int & total, unsigned int & valid) con
 
 
 
+#include "../src/Graphics/Uniform/General/TemplateType.cpp"
 #include "../src/Graphics/Uniform/General/Compound.cpp"
 
 namespace Uniform
 {
+template class TemplateType<::Depth>;
 template class Compound<::Depth>;
 };

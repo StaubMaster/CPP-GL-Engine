@@ -1,20 +1,22 @@
 #ifndef  NEW_UNIFORM_BASE_HPP
 # define NEW_UNIFORM_BASE_HPP
 
-# include <string>
+namespace Shader { class Base; };
 
 namespace NewUniform
 {
+class LocationLayout;
 class Base
 {
 	public:
-	std::string		Name;
+	virtual ~Base() = default;
+	Base() = default;
 
 	public:
-	~Base() = default;
-	Base() = delete;
+	virtual void	Register(Shader::Base & shader, LocationLayout & layout) = 0;
+
 	public:
-	Base(const std::string & name);
+	virtual void	LogLine() = 0;
 };
 };
 

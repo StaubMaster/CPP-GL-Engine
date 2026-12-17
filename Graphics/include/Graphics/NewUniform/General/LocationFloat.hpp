@@ -13,17 +13,21 @@ class LocationFloat : public LocationBase
 {
 	public:
 	FloatBase &				Uniform;
-	GL::UniformLocation		Index = 0xFFFFFFFF;
+	GL::UniformLocation		Index = -1;
 
 	public:
-	~LocationFloat();
+	virtual ~LocationFloat() = default;
 	LocationFloat() = delete;
 	public:
 	LocationFloat(FloatBase & uniform, GL::UniformLocation index);
 
 	public:
+	void	Update() override;
+	public:
 	template<unsigned int Size0, unsigned int Size1>
 	void	Assign(unsigned int count, const float * data);
+	public:
+	void	LogLine() override;
 };
 };
 
